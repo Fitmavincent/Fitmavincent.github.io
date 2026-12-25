@@ -77,7 +77,9 @@ in `src/assets/`.
 ```
 
 An app can also have a full-width `band` further down the page. Copy one from
-an app that has it. Its colours should match the edges of its picture.
+an app that has it. Its colours should match the edges of its picture. Use an
+SVG if it’s a drawing. A photo or screenshot should be at least 1500 pixels wide,
+or it looks blurry on a sharp screen.
 
 A working demo needs a component in `src/components/demos/`, a script in
 `src/scripts/demos/`, and its name in `src/content.config.ts`,

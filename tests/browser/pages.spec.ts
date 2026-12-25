@@ -118,6 +118,34 @@ test("pictures load, and nothing comes from another site", async ({
   expect(problems).toEqual([])
 })
 
+test("no picture is stretched until it looks blurry", async ({ browser }) => {
+  // a laptop with a sharp screen: two real pixels for each one in the CSS
+  const page = await browser.newPage({
+    viewport: { width: 1470, height: 900 },
+    deviceScaleFactor: 2,
+  })
+  await page.goto("/")
+  // an SVG has no <picture>, and nothing to stretch
+  const shown = await page
+    .locator("picture img:visible")
+    .evaluateAll(pictures =>
+      pictures.map(img => {
+        const sources = img.parentElement!.querySelector("source")!.srcset
+        const widest = Math.max(
+          ...[...sources.matchAll(/ (\d+)w/g)].map(([, width]) =>
+            Number(width),
+          ),
+        )
+        const needs = img.getBoundingClientRect().width * devicePixelRatio
+        return { sources, times: needs / widest }
+      }),
+    )
+  expect(shown.length).toBeGreaterThan(0)
+  for (const { sources, times } of shown)
+    expect(times, sources).toBeLessThan(1.5)
+  await page.close()
+})
+
 test("an unknown address gets the site’s own 404 page", async ({ page }) => {
   const response = await page.goto("/no/such/page/")
   expect(response?.status()).toBe(404)

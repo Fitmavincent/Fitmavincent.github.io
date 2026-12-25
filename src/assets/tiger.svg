@@ -165,11 +165,11 @@
   </g>
 
   <g class="tap" opacity="0">
-    <path d="M 716 534 L 740 514 M 734 584 L 760 584 M 716 634 L 740 652" fill="none" stroke="#241914" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 716 534 L 740 514 M 734 584 L 760 584 M 716 634 L 740 652" fill="none" stroke="#FFF8EB" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 678 552 L 664 534 M 706 544 L 716 522 M 694 646 L 704 668" fill="none" stroke="#241914" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 678 552 L 664 534 M 706 544 L 716 522 M 694 646 L 704 668" fill="none" stroke="#FFF8EB" stroke-width="6" stroke-linecap="round"/>
   </g>
   <g class="pat" opacity="0">
-    <path d="M 624 720 L 606 702 M 678 708 L 682 684 M 722 728 L 744 716" fill="none" stroke="#241914" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 624 720 L 606 702 M 678 708 L 682 684 M 722 728 L 744 716" fill="none" stroke="#FFF8EB" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 678 696 L 664 714 M 722 686 L 740 696 M 714 654 L 736 644" fill="none" stroke="#241914" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 678 696 L 664 714 M 722 686 L 740 696 M 714 654 L 736 644" fill="none" stroke="#FFF8EB" stroke-width="6" stroke-linecap="round"/>
   </g>
 </svg>

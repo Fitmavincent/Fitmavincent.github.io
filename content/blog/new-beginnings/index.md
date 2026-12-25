@@ -2,6 +2,7 @@
 title: underconstruction
 date: "2020-06-15 20:30:00"
 description: Sample from Gatsby. This is a custom description for SEO and Open Graph purposes, rather than the default generated excerpt. Simply add a description field to the frontmatter.
+draft: true
 ---
 
 Far far away, behind the word mountains, far from the countries Vokalia and

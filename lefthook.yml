@@ -1,0 +1,37 @@
+min_version: 2.1.0
+pre-commit:
+  parallel: true
+  commands:
+    whitespace:
+      run: git diff --cached --check
+    formatting:
+      run: npx prettier --check --ignore-unknown {staged_files}
+    types:
+      glob: "*.{ts,astro,json,yaml,md}"
+      run: npm run typecheck
+pre-push:
+  commands:
+    verify:
+      run: npm run check
+check:
+  piped: true
+  jobs:
+    - name: quick checks
+      group:
+        parallel: true
+        jobs:
+          - name: formatting
+            run: npm run lint
+          - name: types
+            run: npm run typecheck
+    - name: build
+      run: npm run build
+    # Both test suites read dist/, so they wait for the build.
+    - name: tests
+      group:
+        parallel: true
+        jobs:
+          - name: site
+            run: npm test
+          - name: browsers
+            run: npm run test:browser

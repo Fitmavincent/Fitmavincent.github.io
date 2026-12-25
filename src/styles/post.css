@@ -187,11 +187,15 @@ h1 {
   font-size: 1.1rem;
   line-height: 1.5;
 }
+/* The copy button gets its own column, so it never covers the end of a line. */
 .code {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--code);
+  border-radius: 0.75rem;
 }
 .code pre {
-  background: var(--code);
   border-radius: 0.75rem;
   padding: 1.1rem 1.35rem;
   overflow-x: auto;
@@ -205,9 +209,8 @@ h1 {
   overflow-wrap: normal;
 }
 .copy {
-  position: absolute;
-  right: 0.5rem;
-  top: 0.5rem;
+  align-self: start;
+  margin: 0.5rem;
   min-height: 44px;
   min-width: 5rem;
   border: 0;
@@ -224,6 +227,11 @@ h1 {
   .js .code pre {
     padding-top: 3.6rem;
   }
+  .copy {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
 }
 @media (max-width: 899px) {
   .post {
@@ -231,6 +239,17 @@ h1 {
     padding-inline: var(--gut);
     max-width: calc(42rem + 2 * var(--gut));
     margin-inline: auto;
+  }
+}
+
+/* a long thin screenshot would shrink to nothing on a phone, so it scrolls */
+@media (max-width: 719px) {
+  .post .strip {
+    overflow-x: auto;
+  }
+  .post .strip img {
+    width: 44rem;
+    max-width: none;
   }
 }
 
@@ -330,4 +349,9 @@ h1 {
   padding-block: 1rem;
   gap: 0 2rem;
   line-height: 1.62;
+}
+
+/* a page shorter than the window ends in the footer's colour */
+.short {
+  background: var(--foot);
 }

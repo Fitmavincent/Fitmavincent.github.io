@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <title>Share image</title>
+    <style>
+      @font-face {
+        font-family: Gabarito;
+        src: url(../../src/assets/fonts/gabarito-800.woff2);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        isolation: isolate;
+        background: #f8b830;
+        color: #10261c;
+        font: 800 33px/1 Gabarito;
+        letter-spacing: -0.015em;
+      }
+      h1 {
+        position: absolute;
+        left: 60px;
+        top: 46px;
+        font-size: 78px;
+        line-height: 0.98;
+        letter-spacing: -0.025em;
+      }
+      .rail {
+        position: absolute;
+        z-index: -2;
+        inset: 520px 0 0;
+        background: linear-gradient(#1b6348 24px, #0f4a34 0);
+      }
+      .address {
+        position: absolute;
+        left: 60px;
+        bottom: 26px;
+        color: #fff;
+        font-size: 36px;
+      }
+      .box {
+        position: absolute;
+        bottom: 86px;
+        padding: 24px;
+        background: var(--c);
+        color: var(--t);
+        border-radius: 7px 0 0 0;
+      }
+      .box::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 0;
+        bottom: 0;
+        width: 20px;
+        background: var(--c2);
+        clip-path: polygon(0 0, 100% 15px, 100% calc(100% - 10px), 0 100%);
+      }
+      .box::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 20px;
+        right: -52px;
+        bottom: 0;
+        height: 24px;
+        background: rgb(0 0 0 / 0.32);
+        clip-path: polygon(0 100%, calc(100% - 34px) 100%, 100% 0, 34px 0);
+      }
+      .face {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        white-space: nowrap;
+      }
+      .face img {
+        width: 60px;
+        border-radius: 14px;
+      }
+      .try {
+        display: grid;
+        place-items: center;
+        width: 100px;
+        height: 100px;
+        margin-top: 14px;
+        border-radius: 50%;
+        background: var(--b);
+        color: var(--bt);
+        font-size: 23px;
+        box-shadow:
+          inset 0 4px 0 rgb(255 255 255 / 0.45),
+          0 9px 0 var(--b2),
+          0 9px 0 7px rgb(0 0 0 / 0.24);
+      }
+      .knot {
+        --c: #d3d6d5;
+        --c2: #a6abaa;
+        --t: #151618;
+        --b: #f26b1d;
+        --b2: #a84104;
+        --bt: #1a0b02;
+        left: 60px;
+        width: 350px;
+        height: 226px;
+      }
+      .move {
+        --c: #661702;
+        --c2: #3d0b00;
+        --t: #fff3e2;
+        --b: #ff7a0a;
+        --b2: #a94800;
+        --bt: #2a0900;
+        left: 444px;
+        width: 350px;
+        height: 226px;
+      }
+      .log {
+        --c: #2463d6;
+        --c2: #173f8d;
+        --t: #fff;
+        --b: #a9dcff;
+        --b2: #5b9dd0;
+        --bt: #0f2b49;
+        left: 830px;
+        width: 310px;
+        height: 424px;
+      }
+      .log .try {
+        margin-top: 26px;
+      }
+      .tab {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% - 1px);
+        translate: -50%;
+        width: 150px;
+        height: 40px;
+        border-radius: 18px 18px 0 0;
+        background: var(--c);
+      }
+      .tab::before,
+      .tab::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: 58px;
+        height: 11px;
+        border-radius: 20px;
+        background: #f8b830;
+      }
+      .tab::after {
+        width: 20px;
+        height: 20px;
+      }
+      .days {
+        display: grid;
+        gap: 9px;
+        margin-top: 34px;
+        padding: 14px;
+        border-radius: 14px;
+        background: #f8faff;
+      }
+      .days i {
+        height: 36px;
+        border: 2.5px solid #2463d6;
+        border-radius: 8px;
+        background: #2463d6;
+      }
+      .days i:nth-child(2) {
+        height: 30px;
+        border: 2.5px dashed #5f7da6;
+        background: none;
+      }
+      .truck {
+        position: absolute;
+        right: 26px;
+        bottom: 8px;
+        width: 132px;
+      }
+      .map {
+        position: absolute;
+        right: 22px;
+        bottom: 22px;
+        width: 168px;
+        padding: 8px;
+        border-radius: 14px;
+        background: #eceeed;
+      }
+      .tiger {
+        position: absolute;
+        z-index: 1;
+        left: 588px;
+        top: 88px;
+        width: 278px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Desktop apps<br />by Vince.<br />Press to try.</h1>
+    <div class="rail"></div>
+    <div class="box knot">
+      <div class="face">
+        <img src="../../content/apps/knotty-map-icon.png" alt="" />Knotty Map
+      </div>
+      <div class="try">Try me</div>
+      <svg class="map" viewBox="0 0 156 104" fill="none">
+        <path
+          d="M78 84V54M66 84 34 58M90 84l32-26M72 42 48 20M84 42l24-22"
+          stroke="#d2530b"
+          stroke-width="3"
+        />
+        <g fill="#fff" stroke="#d2530b" stroke-width="2.5">
+          <rect x="54" y="36" width="48" height="18" rx="5" />
+          <rect x="6" y="40" width="40" height="18" rx="5" />
+          <rect x="110" y="40" width="40" height="18" rx="5" />
+          <rect x="24" y="4" width="44" height="18" rx="5" />
+          <rect x="88" y="4" width="44" height="18" rx="5" />
+        </g>
+        <rect x="52" y="80" width="52" height="20" rx="5" fill="#f26b1d" />
+      </svg>
+    </div>
+    <div class="box move">
+      <div class="face">
+        <img src="../../content/apps/move-my-app-icon.png" alt="" />Move My App
+      </div>
+      <div class="try">Try me</div>
+      <img class="truck" src="../../src/assets/truck.avif" alt="" />
+    </div>
+    <div class="box log">
+      <span class="tab"></span>
+      <div class="face">
+        <img src="../../content/apps/worklog-icon.png" alt="" />Worklog Solo
+      </div>
+      <div class="try">Try me</div>
+      <div class="days"><i></i><i></i><i></i></div>
+    </div>
+    <img class="tiger" src="../../src/assets/tiger.avif" alt="" />
+    <p class="address">fitmavincent.dev</p>
+  </body>
+</html>

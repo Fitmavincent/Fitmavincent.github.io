@@ -35,18 +35,34 @@ const parts = Array.from({ length: Math.ceil(pieces.length / 3) }, (_, i) => {
   if (!alt) throw new Error(`${name} in ${post.id} needs alt text`)
   return { text, picture: { src, alt: unescape(alt) } }
 })
+
+// Wide screenshots may run past the text. Small and tall pictures stay inside it.
+const isSmall = ({ width, height }: ImageMetadata) =>
+  width <= 760 || height > width * 1.3
+// Long thin screenshots scroll sideways on a phone; see post.css.
+const isStrip = ({ width, height }: ImageMetadata) => width > height * 6
+const scrolls = {
+  tabindex: 0,
+  role: "group" as const,
+  "aria-label": "Wide screenshot. It scrolls sideways on a small screen.",
+}
 ---
 
 {parts.map(({ text, picture }) => (
   <>
     <Fragment set:html={text} />
     {picture && (
-      // Wide screenshots may run past the text; smaller ones stay inside it.
-      <figure class:list={{ small: picture.src.width <= 760 }}>
+      <figure
+        class:list={{
+          small: isSmall(picture.src),
+          strip: isStrip(picture.src),
+        }}
+        {...(isStrip(picture.src) && scrolls)}
+      >
         <Pic
           {...picture}
           widths={[400, 720, 1040, 1600]}
-          sizes="(min-width: 900px) 56rem, 92vw"
+          sizes={`(min-width: 900px) 56rem, ${isStrip(picture.src) ? "44rem" : "92vw"}`}
           quality={65}
         />
       </figure>

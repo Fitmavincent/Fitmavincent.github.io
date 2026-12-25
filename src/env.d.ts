@@ -1,6 +1,7 @@
 /**
  * All the page knows about the tiger. src/components/Tiger.astro puts one on
- * `window.tiger`; the demos call it and carry on if it isn't there.
+ * `window.tiger`; the demos call it and carry on if it isn't there. Give no
+ * element the id "tiger": browsers would put that on `window.tiger` instead.
  */
 interface Tiger {
   /** Worklog's "Try me" button was pressed. */

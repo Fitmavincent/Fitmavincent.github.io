@@ -11,7 +11,7 @@ import tiger from "../assets/tiger.avif"
 import Pic from "./Pic.astro"
 ---
 
-<div class="tiger" id="tiger">
+<div class="tiger">
   <Pic
     src={tiger}
     alt="A yellow plush tiger in blue overalls, leaning over to press the button."
@@ -49,7 +49,7 @@ import Pic from "./Pic.astro"
 </style>
 
 <script>
-  const tiger = document.querySelector("#tiger")
+  const tiger = document.querySelector(".tiger")
   let timer: ReturnType<typeof setTimeout> | undefined
 
   // A still picture can only push the button. The other calls are for a tiger that moves.

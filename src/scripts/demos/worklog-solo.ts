@@ -40,7 +40,10 @@ export function worklogSolo() {
 
   // Say hello whenever the button, and so the tiger, comes into view.
   new IntersectionObserver(
-    ([entry]) => entry?.isIntersecting && window.tiger?.greet(),
-    { threshold: 1 },
+    entries => {
+      if ((entries.at(-1)?.intersectionRatio ?? 0) >= 0.9) window.tiger?.greet()
+    },
+    // Not 1: Chromium can call a button that is all in view 0.9999998 visible.
+    { threshold: 0.9 },
   ).observe(button)
 }

@@ -6,12 +6,24 @@ import { before, describe, test } from "node:test"
 
 const dist = "dist"
 const origin = "https://fitmavincent.dev"
-const posts = [
+/** Old addresses that other sites link to. They must keep working. */
+const keep = [
   "/powershell-batch-rename/",
   "/awesome-doco/",
   "/aws-cdk-azure-pipeline/",
   "/hello-world/",
 ]
+/** Every post that isn't a draft, newest first. */
+const posts = readdirSync("content/blog")
+  .filter(name => existsSync(`content/blog/${name}/index.md`))
+  .map(name => {
+    const text = readFileSync(`content/blog/${name}/index.md`, "utf8")
+    const date = /^date: *"?([\d: -]+)/m.exec(text)?.[1] ?? ""
+    return { path: `/${name}/`, date, draft: /^draft: *true/m.test(text) }
+  })
+  .filter(post => !post.draft)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map(post => post.path)
 const pages = ["/", "/about/", ...posts, "/404.html"]
 
 const fileFor = (path: string) =>
@@ -54,7 +66,7 @@ const fetched = (html: string) => {
 
 const appsFile = readFileSync("content/apps.yaml", "utf8")
 const field = (name: string) =>
-  all(appsFile, new RegExp(`^ {2}${name}: *(.+)$`, "gm"))
+  all(appsFile, new RegExp(`^ {2}${name}: *(.+?)(?: +#.*)?$`, "gm"))
 const [names, urls, repos] = [field("name"), field("url"), field("releases")]
 
 before(() => {
@@ -72,6 +84,10 @@ describe("addresses", () => {
     "/og.png",
   ])
     test(`${path} exists`, () => assert.ok(existsSync(fileFor(path))))
+
+  test("the old posts are where they always were", () => {
+    for (const path of keep) assert.ok(posts.includes(path), path)
+  })
 
   test("nothing else is published as a page", () => {
     const built = files().filter(file => file.endsWith(".html"))

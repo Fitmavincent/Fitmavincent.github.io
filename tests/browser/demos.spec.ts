@@ -123,15 +123,17 @@ test("the page tells the tiger what happens", async ({ page }) => {
   expect(await press("#log-try")).toEqual(["reset"])
 })
 
+test("the tiger says hello for less than five seconds", async ({ page }) => {
+  const tiger = page.locator(".tiger")
+  await tiger.scrollIntoViewIfNeeded()
+  await expect(tiger).toHaveAttribute("style", /--spine/)
+  await expect(tiger).toHaveAttribute("style", "", { timeout: 5000 })
+})
+
 test("the tiger reacts, then sits still again", async ({ page }) => {
   const tiger = page.locator(".tiger")
   const button = page.locator("#log-try")
   const still = () => expect(tiger).toHaveAttribute("style", "")
-  // it says hello by itself, for less than five seconds
-  await tiger.scrollIntoViewIfNeeded()
-  await expect(tiger).toHaveAttribute("style", /--spine/)
-  await expect(tiger).toHaveAttribute("style", "", { timeout: 5000 })
-
   await button.click()
   await expect(tiger).toHaveAttribute("data-mouth", "press")
   await still()

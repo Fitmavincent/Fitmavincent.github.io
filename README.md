@@ -18,6 +18,7 @@ npm run preview   # look at the built site
 ## Checking it
 
 ```sh
+npm run check         # everything below, and the build: about half a minute
 npm run typecheck     # types, and the content files
 npm run lint          # formatting; npm run format fixes it
 npm test              # the built site, without a browser: build first
@@ -124,3 +125,58 @@ carries on. An app that isn’t in that file is shown without a version. Run
 A new release shows up on the site only after the next build.
 
 ## Deploying
+
+Push to `source`, and the site goes live by itself.
+
+- **On commit**, [Lefthook](https://lefthook.dev) checks the staged files for
+  stray spaces and formatting. If code or content changed, it checks the types
+  too.
+- **On push**, to any branch, it runs `npm run check`. If something fails,
+  nothing is pushed.
+- **On GitHub**, the same checks run again, because a pull request merged on
+  the website never passes through Lefthook. If they pass, the built site goes
+  to the `master` branch, which GitHub Pages serves. If they fail, the live
+  site stays as it is.
+
+Pull requests are checked but not published. `npm ci` installs the hooks. The
+steps are in `lefthook.yml` and `.github/workflows/publish.yml`. Don’t edit
+`master` by hand: the next release replaces everything in it.
+
+Only the newest commit on `source` is published. If you push twice in a row,
+the first one may be skipped.
+
+### Rebuilding by hand
+
+GitHub also rebuilds the site every night, to pick up new app releases. To do
+it sooner, open **Actions → Check and publish → Run workflow** on GitHub, or run:
+
+```sh
+gh workflow run publish.yml
+```
+
+GitHub stops the nightly rebuild when nothing has happened in the repository for
+60 days. Pushes and merges are not affected. To start it again:
+
+```sh
+gh workflow enable publish.yml
+```
+
+### Undoing a bad release
+
+Revert the commit and push. Re-running an old run on GitHub doesn’t work: it is
+no longer the newest commit.
+
+```sh
+git revert <commit>        # for a merge: git revert -m 1 <commit>
+git push
+```
+
+### Skipping the hooks
+
+In an emergency, add `--no-verify`. GitHub still runs the checks before it
+publishes.
+
+```sh
+git commit --no-verify
+git push --no-verify
+```

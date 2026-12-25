@@ -1,44 +1,76 @@
-name: Build and deploy Gatsby
+name: Check and publish
 
 on:
+  pull_request:
+    branches: [source]
   push:
     branches: [source]
+  schedule:
+    # 04:23 in Brisbane, to pick up new app releases.
+    - cron: "23 18 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
+# Runs that publish wait for each other. All other runs are independent.
 concurrency:
-  group: github-pages
-  cancel-in-progress: true
+  group: ${{ github.ref == 'refs/heads/source' && 'publish' || github.run_id }}
+  queue: max
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: .node-version
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site
-        run: npm run build
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm run check
         env:
-          GATSBY_TELEMETRY_DISABLED: 1
-
-      - name: Publish GitHub Pages
-        if: github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
+          # The build asks GitHub for app releases. This avoids the low anonymous limit.
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/source'
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          name: dist
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/source'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # Someone may have pushed since, or re-run an old run. Only the newest commit goes live.
+      - name: Compare with the newest commit
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/commits/source" --jq .sha)
+          echo "newest=$newest" >> "$GITHUB_OUTPUT"
+          if [ "$newest" != "$GITHUB_SHA" ]; then
+            echo "::notice::Not published: source has moved on to $newest."
+          fi
+      - uses: actions/download-artifact@v8
+        if: steps.compare.outputs.newest == github.sha
+        with:
+          name: dist
+          path: dist
+      # Also adds .nojekyll, so GitHub Pages serves every file as it is.
+      - uses: peaceiris/actions-gh-pages@v4
+        if: steps.compare.outputs.newest == github.sha
+        with:
+          github_token: ${{ github.token }}
           publish_branch: master
-          publish_dir: ./public
-          cname: fitmavincent.dev
+          publish_dir: ./dist
+          cname: fitmavincent.dev # the domain is lost without this

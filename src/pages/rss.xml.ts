@@ -19,7 +19,7 @@ export async function GET() {
 <title>Posts by Vince</title>
 <link>${site.url}/</link>
 <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml"/>
-<description>${escapeXml(site.oldPosts)}</description>
+<description>Posts by Vince</description>
 <language>en-AU</language>
 ${items.join("\n")}
 </channel>

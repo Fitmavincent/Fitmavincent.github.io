@@ -43,6 +43,10 @@
     "lefthook": "2.1.14",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "svgo": "file:./scripts/no-svgo",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "svgo": "$svgo"
   }
 }

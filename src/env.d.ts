@@ -4,16 +4,14 @@
  * element the id "tiger": browsers would put that on `window.tiger` instead.
  */
 interface Tiger {
-  /** Worklog's "Try me" button was pressed. */
+  /** Worklog's button was pressed, and it confirmed a suggestion. */
   press(): void
   /** The last suggestion was confirmed: 8 h of 8 h. */
   celebrate(): void
-  /** "Start over" was pressed. */
+  /** The same button was pressed when it said "Start over". */
   reset(): void
   /** Another app's "Try me" button was pressed. */
   notice(which: "knotty-map" | "move-my-app"): void
-  /** The tiger has come into view. */
-  greet(): void
 }
 
 interface Window {

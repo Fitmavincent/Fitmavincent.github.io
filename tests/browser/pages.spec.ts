@@ -80,7 +80,7 @@ test("the tiger’s paw meets the Worklog button", async ({ page }) => {
       const reach = at.tiger.right - at.button.left
       expect(reach, `at ${width}`).toBeGreaterThan(6)
       expect(reach, `at ${width}`).toBeLessThan(20)
-      const paw = at.tiger.top + at.tiger.height * 0.86
+      const paw = at.tiger.top + at.tiger.height * 0.755
       expect(paw, `at ${width}`).toBeLessThan(at.button.bottom - 6)
       expect(paw, `at ${width}`).toBeGreaterThan(at.button.top)
     }

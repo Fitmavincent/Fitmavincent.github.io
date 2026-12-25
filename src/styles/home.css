@@ -149,7 +149,8 @@ h1 {
 .try:hover {
   filter: brightness(1.05);
 }
-.try:active {
+.try:active,
+.try.down {
   transform: translateY(0.12rem);
   box-shadow:
     inset 0 0.12rem 0 rgb(255 255 255 / 0.3),

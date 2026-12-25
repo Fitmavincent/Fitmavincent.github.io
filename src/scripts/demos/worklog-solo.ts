@@ -28,22 +28,14 @@ export function worklogSolo() {
     })
   }
   button.addEventListener("click", () => {
-    window.tiger?.press()
     const next = events.find(event => !isConfirmed(event))
-    if (next) confirm(next, true)
-    else {
+    if (next) {
+      confirm(next, true)
+      window.tiger?.press()
+    } else {
       events.forEach(event => confirm(event, false))
       window.tiger?.reset()
     }
     if (count()) window.tiger?.celebrate()
   })
-
-  // Say hello whenever the button, and so the tiger, comes into view.
-  new IntersectionObserver(
-    entries => {
-      if ((entries.at(-1)?.intersectionRatio ?? 0) >= 0.9) window.tiger?.greet()
-    },
-    // Not 1: Chromium can call a button that is all in view 0.9999998 visible.
-    { threshold: 0.9 },
-  ).observe(button)
 }

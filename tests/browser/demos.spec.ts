@@ -100,7 +100,6 @@ const spyOnTiger = (page: Page) =>
         celebrate: note("celebrate"),
         reset: note("reset"),
         notice: note("notice"),
-        greet: note("greet"),
       },
     })
   })
@@ -121,12 +120,32 @@ test("the page tells the tiger what happens", async ({ page }) => {
   expect(await press("#log-try")).toEqual(["press"])
   expect(await press("#log-try")).toEqual(["press"])
   expect(await press("#log-try")).toEqual(["press", "celebrate"])
-  expect(await press("#log-try")).toEqual(["press", "reset"])
+  expect(await press("#log-try")).toEqual(["reset"])
+})
 
-  await page.evaluate(() => scrollTo({ top: 1e6, behavior: "instant" }))
-  await expect(page.locator("#log-try")).not.toBeInViewport()
-  await page.locator("#log-try").scrollIntoViewIfNeeded()
-  await expect.poll(() => tigerCalls(page)).toContain("greet")
+test("the tiger reacts, then sits still again", async ({ page }) => {
+  const tiger = page.locator(".tiger")
+  const button = page.locator("#log-try")
+  const still = () => expect(tiger).toHaveAttribute("style", "")
+  // it says hello by itself, for less than five seconds
+  await tiger.scrollIntoViewIfNeeded()
+  await expect(tiger).toHaveAttribute("style", /--spine/)
+  await expect(tiger).toHaveAttribute("style", "", { timeout: 5000 })
+
+  await button.click()
+  await expect(tiger).toHaveAttribute("data-mouth", "press")
+  await still()
+  await button.click()
+  await button.click()
+  await expect(tiger).toHaveAttribute("data-eyes", "happy")
+  await still()
+  await expect(tiger).toHaveAttribute("data-eyes", "open")
+  await button.click()
+  await expect(tiger).toHaveAttribute("data-mouth", "o")
+  await still()
+  await page.locator(".skull").click({ position: { x: 40, y: 40 } })
+  await expect(tiger).toHaveAttribute("data-eyes", "happy")
+  await still()
 })
 
 test("the demos survive without a tiger", async ({ page }) => {
@@ -147,5 +166,11 @@ test.describe("with reduced motion", () => {
         document.getAnimations().filter(a => a.playState === "running").length,
     )
     expect(moving).toBe(0)
+    // the tiger only changes its face
+    const tiger = page.locator(".tiger")
+    for (let i = 0; i < 3; i++) await page.locator("#log-try").click()
+    await expect(tiger).toHaveAttribute("data-eyes", "happy")
+    expect(await tiger.getAttribute("style")).toBeFalsy()
+    await expect(tiger).toHaveAttribute("data-eyes", "open")
   })
 })

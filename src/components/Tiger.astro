@@ -1,42 +1,77 @@
 ---
-// The plush tiger that works Worklog's button: its picture, its styles, its
-// script. The rest of the page only knows the Tiger interface in src/env.d.ts,
+// The tiger that works Worklog's button: its drawing, its styles and its
+// moves. The rest of the page only knows the Tiger interface in src/env.d.ts,
 // so another tiger can replace everything here without touching the page.
 //
 // It lives inside the Worklog box. The paw has to meet the "Try me" button,
 // which depends on --short (the height of the box beside it) and on where the
 // button sits. Below 720px the tiger sits on top of the box instead, in the
 // room that .with-tiger leaves for it.
-import tiger from "../assets/tiger.avif"
-import Pic from "./Pic.astro"
+import Drawing from "../assets/tiger.svg"
 ---
 
-<div class="tiger">
-  <Pic
-    src={tiger}
-    alt="A yellow plush tiger in blue overalls, leaning over to press the button."
-    widths={[232, 464, 600]}
-    sizes="(min-width: 1760px) 261px, (min-width: 720px) 232px, 168px"
-    quality={75}
-    eager
-  />
+<div
+  class="tiger"
+  role="img"
+  aria-label="A drawing of a yellow toy tiger in blue overalls, sitting up and reaching out to press the button."
+>
+  <Drawing aria-hidden="true" />
 </div>
 
-<style>
+<style is:global>
   .tiger {
     position: absolute;
-    width: 14.5rem;
+    width: 13.75rem;
     pointer-events: none;
-    transition: transform 0.12s;
-  }
-  .tiger.push {
-    transform: translateX(0.35rem) rotate(1.5deg);
+
+    /* The pose at rest. src/scripts/tiger/moves.ts starts from the same numbers. */
+    --bodyX: 0px;
+    --bodyY: 0px;
+    --body: 0deg;
+    --bodyWide: 1;
+    --bodyTall: 1;
+    --spine: 0deg;
+    --tail: 0deg;
+    --nearLeg: 0deg;
+    --farLeg: 0deg;
+    --headX: 0px;
+    --headY: 0px;
+    --head: 0deg;
+    --nearEar: 0deg;
+    --farEar: 0deg;
+    --farArm: 0deg;
+    --farArmX: 0px;
+    --farArmY: 0px;
+    --nearArm: 0deg;
+    --nearArmX: 0px;
+    --nearArmY: 0px;
+    --paw: 0deg;
+    --pawWide: 1;
+    --pawTall: 1;
+    --pupilX: 0px;
+    --pupilY: 0px;
+    --brow: 0deg;
+    --browY: 0px;
+    --blush: 0.16;
+    --sparkle: 0;
+    --sparkleSize: 0.5;
+    --surprise: 0;
+    --surpriseY: 8px;
+    --tap: 0;
+    --pat: 0;
+    --shadow: 0.24;
+    --shadowSize: 1;
   }
   @media (max-width: 719px) {
     .tiger {
       bottom: calc(100% - 0.3rem);
       left: 0.2rem;
-      width: 10.5rem;
+      width: 8.3rem;
+      /* the paw rests on the lid, not in the air */
+      --nearArm: 24deg;
+      --nearArmX: -4px;
+      --nearArmY: 4px;
+      --paw: -16deg;
     }
   }
   @media (min-width: 720px) {
@@ -46,22 +81,131 @@ import Pic from "./Pic.astro"
       z-index: 1;
     }
   }
+
+  .tiger svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* each part turns around its own joint, given in the drawing's units */
+  .tiger g,
+  .tiger .shadow {
+    transform-box: view-box;
+  }
+  .tiger .shadow {
+    opacity: var(--shadow);
+    transform-origin: 268px 566px;
+    transform: scale(var(--shadowSize));
+  }
+  .tiger .body {
+    transform-origin: 272px 566px;
+    transform: translate(var(--bodyX), var(--bodyY)) rotate(var(--body))
+      scale(var(--bodyWide), var(--bodyTall));
+  }
+  .tiger .tail {
+    transform-origin: 204px 542px;
+    transform: rotate(var(--tail));
+  }
+  .tiger .far-leg {
+    transform-origin: 298px 528px;
+    transform: rotate(var(--farLeg));
+  }
+  .tiger .near-leg {
+    transform-origin: 276px 532px;
+    transform: rotate(var(--nearLeg));
+  }
+  .tiger .spine {
+    transform-origin: 268px 504px;
+    transform: rotate(var(--spine));
+  }
+  .tiger .far-arm {
+    transform-origin: 320px 382px;
+    transform: translate(var(--farArmX), var(--farArmY)) rotate(var(--farArm));
+  }
+  .tiger .head {
+    transform-origin: 276px 336px;
+    transform: translate(var(--headX), var(--headY)) rotate(var(--head));
+  }
+  .tiger .far-ear {
+    transform-origin: 320px 82px;
+    transform: rotate(var(--farEar));
+  }
+  .tiger .near-ear {
+    transform-origin: 224px 118px;
+    transform: rotate(var(--nearEar));
+  }
+  .tiger .near-arm {
+    transform-origin: 256px 396px;
+    transform: translate(var(--nearArmX), var(--nearArmY))
+      rotate(var(--nearArm));
+  }
+  .tiger .paw {
+    transform-origin: 440px 434px;
+    transform: rotate(var(--paw)) scale(var(--pawWide), var(--pawTall));
+  }
+  .tiger .pupil {
+    transform: translate(var(--pupilX), var(--pupilY));
+  }
+  .tiger .brow {
+    transform-origin: 350px 130px;
+    transform: translateY(var(--browY)) rotate(var(--brow));
+  }
+  .tiger .blush {
+    opacity: var(--blush);
+  }
+  .tiger .sparkle {
+    opacity: var(--sparkle);
+    transform-origin: 418px 94px;
+    transform: scale(var(--sparkleSize));
+  }
+  .tiger .surprise {
+    opacity: var(--surprise);
+    transform: translateY(var(--surpriseY));
+  }
+  .tiger .tap {
+    opacity: var(--tap);
+  }
+  .tiger .pat {
+    opacity: var(--pat);
+  }
+
+  /* The drawing holds every face. Without these it shows eye-open and mouth-rest. */
+  .tiger[data-eyes="blink"] .eye-blink,
+  .tiger[data-eyes="squint"] .eye-squint,
+  .tiger[data-eyes="happy"] .eye-happy,
+  .tiger[data-mouth="press"] .mouth-press,
+  .tiger[data-mouth="happy"] .mouth-happy,
+  .tiger[data-mouth="o"] .mouth-o {
+    opacity: 1;
+  }
+  .tiger[data-eyes]:not([data-eyes="open"]) .eye-open,
+  .tiger[data-mouth]:not([data-mouth="rest"]) .mouth-rest {
+    opacity: 0;
+  }
+
+  /* you can pat its head */
+  .js .tiger .skull {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tiger[data-eyes="happy"] {
+      --blush: 0.68;
+      --sparkle: 1;
+      --sparkleSize: 1;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tiger .shadow {
+      fill: #04140d;
+    }
+  }
 </style>
 
 <script>
-  const tiger = document.querySelector(".tiger")
-  let timer: ReturnType<typeof setTimeout> | undefined
+  import { wakeTiger } from "../scripts/tiger"
 
-  // A still picture can only push the button. The other calls are for a tiger that moves.
-  window.tiger = {
-    press() {
-      tiger?.classList.add("push")
-      clearTimeout(timer)
-      timer = setTimeout(() => tiger?.classList.remove("push"), 160)
-    },
-    celebrate() {},
-    reset() {},
-    notice() {},
-    greet() {},
-  }
+  const tiger = document.querySelector<HTMLElement>(".tiger")
+  if (tiger) window.tiger = wakeTiger(tiger)
 </script>

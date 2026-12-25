@@ -118,8 +118,8 @@
     after: No account, no cloud, no sync.
     link: See a day in Worklog Solo
     art:
-      light: ./apps/worklog-day-light.jpg
-      dark: ./apps/worklog-day-dark.jpg
+      light: ./apps/worklog-day-light.svg
+      dark: ./apps/worklog-day-dark.svg
       alt: Illustration of a day drawn as coloured blocks along a blue timeline.
       side: right
     colours:

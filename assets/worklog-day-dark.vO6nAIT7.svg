@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="640" viewBox="0 0 730 640">
+  <style>
+    .line { stroke: #27435f; stroke-width: 1.5 }
+    .tick { fill: #607a95 }
+    .rail { stroke: #68c4fe; stroke-width: 3; fill: none }
+    .dot { fill: #68c4fe }
+    .ring { fill: #102a46; stroke: #68c4fe; stroke-width: 3 }
+    .shadow { fill: #000; opacity: .4; filter: url(#soft) }
+    .lilac { fill: #c9bde3 }
+    .green { fill: #a5beac }
+    .blue { fill: #b2bae7 }
+    .violet { fill: #b7aadc }
+  </style>
+  <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+    <feGaussianBlur stdDeviation="4" />
+  </filter>
+  <path class="line" d="M42 36H716M42 100.5H716M42 165H716M42 229.5H716M42 294H716M42 358.5H716M42 423H716M42 487.5H716M42 552H716M42 616.5H716" />
+  <path class="line" stroke-dasharray="4 5" d="M405 36V616.5M596 36V616.5" />
+  <g class="tick">
+    <rect x="8" y="33" width="20" height="6" rx="2" />
+    <rect x="8" y="97.5" width="20" height="6" rx="2" />
+    <rect x="8" y="162" width="20" height="6" rx="2" />
+    <rect x="8" y="226.5" width="20" height="6" rx="2" />
+    <rect x="8" y="291" width="20" height="6" rx="2" />
+    <rect x="8" y="355.5" width="20" height="6" rx="2" />
+    <rect x="8" y="420" width="20" height="6" rx="2" />
+    <rect x="8" y="484.5" width="20" height="6" rx="2" />
+    <rect x="8" y="549" width="20" height="6" rx="2" />
+    <rect x="8" y="613.5" width="20" height="6" rx="2" />
+  </g>
+  <g class="shadow">
+    <rect x="210" y="69" width="229" height="77" rx="9" />
+    <rect x="498" y="139" width="136" height="43" rx="9" />
+    <rect x="210" y="199" width="229" height="54" rx="9" />
+    <rect x="566" y="254" width="112" height="44" rx="9" />
+    <rect x="299" y="323" width="251" height="81" rx="9" />
+    <rect x="210" y="440" width="314" height="69" rx="9" />
+    <rect x="445" y="541" width="249" height="60" rx="9" />
+  </g>
+  <rect class="lilac" x="207" y="63" width="235" height="77" rx="9" />
+  <rect class="lilac" x="495" y="133" width="142" height="43" rx="9" />
+  <rect class="green" x="207" y="193" width="235" height="54" rx="9" />
+  <rect class="green" x="563" y="248" width="118" height="44" rx="9" />
+  <rect class="blue" x="296" y="317" width="257" height="81" rx="9" />
+  <rect class="violet" x="207" y="434" width="320" height="69" rx="9" />
+  <rect class="green" x="442" y="535" width="255" height="60" rx="9" />
+  <path class="rail" d="M190 36V616.5M190 358.5H296" />
+  <circle class="dot" cx="190" cy="36" r="9.5" />
+  <circle class="dot" cx="190" cy="358.5" r="9.5" />
+  <circle class="ring" cx="190" cy="616.5" r="8" />
+</svg>

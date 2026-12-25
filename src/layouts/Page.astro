@@ -1,8 +1,8 @@
 ---
 // The head, header and footer every page shares.
 import "../styles/base.css"
-import { Font, getImage } from "astro:assets"
-import face from "../assets/tiger-face.jpg"
+import { Font } from "astro:assets"
+import face from "../assets/tiger-face.svg"
 import { site } from "../data/site"
 
 interface Props {
@@ -30,7 +30,6 @@ const {
 } = Astro.props
 const canonical = new URL(path, site.url).href
 const card = new URL("/og.png", site.url).href
-const mark = await getImage({ src: face, format: "webp", width: 96 })
 ---
 
 <!doctype html>
@@ -86,7 +85,7 @@ const mark = await getImage({ src: face, format: "webp", width: 96 })
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Desktop apps by Vince. Press to try. The plush tiger leans over boxes for Knotty Map, Move My App and Worklog Solo."
+      content="Desktop apps by Vince. Press to try. A tiger cub in a programmer’s T-shirt sits on boxes for Knotty Map, Move My App and Worklog Solo."
     />
     {published && (
       <meta
@@ -115,7 +114,7 @@ const mark = await getImage({ src: face, format: "webp", width: 96 })
     </a>
     <header class="top">
       <a class="mark" href="/" aria-label="Vince, home">
-        <img src={mark.src} width="40" height="40" alt="" />
+        <img src={face.src} width="40" height="40" alt="" />
         {site.name}
       </a>
       <nav aria-label="Main">

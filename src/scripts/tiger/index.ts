@@ -27,6 +27,7 @@ const eases: Record<Ease, (t: number) => number> = {
 const pawLands = 260
 /** It moves by itself at most this often. */
 const quietFor = 12_000
+const shirtKey = "tiger-shirt"
 
 /** Where a part is, some milliseconds into a move that found it at `from`. */
 function partAt(move: Move, part: Part, now: number, from: number, rest: Pose) {
@@ -58,6 +59,7 @@ export function wakeTiger(tiger: HTMLElement): Tiger {
   let from = resting(phone.matches)
   let pose = from
   let inView = false
+  let swapped = false
   let pressed = -Infinity
   let greeted = -Infinity
   let timers: ReturnType<typeof setTimeout>[] = []
@@ -68,6 +70,13 @@ export function wakeTiger(tiger: HTMLElement): Tiger {
   function face(eyes = "open", mouth = "rest") {
     tiger.dataset["eyes"] = eyes
     tiger.dataset["mouth"] = mouth
+  }
+  function swapShirt() {
+    const next = tiger.dataset["shirt"] === "braces" ? "tag" : "braces"
+    tiger.dataset["shirt"] = next
+    try {
+      localStorage.setItem(shirtKey, next)
+    } catch {}
   }
   /** Forget what was still to come. */
   function forget() {
@@ -87,6 +96,10 @@ export function wakeTiger(tiger: HTMLElement): Tiger {
   function step() {
     if (!move) return
     const now = performance.now() - began
+    if (move.swap !== undefined && !swapped && now >= move.swap) {
+      swapped = true
+      swapShirt()
+    }
     if (now >= move.lasts || !inView || calm.matches) return settle()
     const rest = resting(phone.matches)
     const next = { ...pose }
@@ -104,6 +117,7 @@ export function wakeTiger(tiger: HTMLElement): Tiger {
     const idle = !move
     from = idle ? resting(phone.matches) : pose
     move = next
+    swapped = false
     began = performance.now()
     if (idle) frame = requestAnimationFrame(step)
   }
@@ -130,8 +144,12 @@ export function wakeTiger(tiger: HTMLElement): Tiger {
   for (const sign of ["pointermove", "scroll", "keydown"])
     addEventListener(sign, greet, { passive: true })
   tiger.querySelector(".skull")?.addEventListener("click", () => {
-    if (calm.matches) hold("happy", "happy", 2200)
-    else play(enjoy(phone.matches))
+    if (calm.matches) {
+      swapShirt()
+      hold("happy", "happy", 2200)
+    } else {
+      play(enjoy(phone.matches))
+    }
   })
 
   return {
@@ -142,7 +160,7 @@ export function wakeTiger(tiger: HTMLElement): Tiger {
       forget()
       // the button goes down under the paw
       later(quick ? 112 : 165, () => button?.classList.add("down"))
-      later(quick ? 235 : 310, () => button?.classList.remove("down"))
+      later(quick ? 225 : 295, () => button?.classList.remove("down"))
       play((phone.matches ? pat : press)(quick))
     },
     celebrate() {

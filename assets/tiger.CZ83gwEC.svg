@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="111 71 609 680" width="609" height="680">
+  <defs>
+    <clipPath id="cub-clip-tail">
+      <path d="M 326 704 C 254 742, 162 746, 130 698 C 104 658, 118 594, 164 580 C 198 568, 224 596, 206 626 C 194 646, 174 642, 178 666 C 182 698, 244 700, 316 660 L 346 660 L 346 704 Z"/>
+    </clipPath>
+    <clipPath id="cub-clip-arm-reach">
+      <path d="M 548 524 C 578 538, 602 554, 628 557 C 658 560, 694 548, 710 574 C 722 594, 704 624, 666 624 C 626 624, 592 610, 558 586 C 538 576, 522 554, 532 526 Z"/>
+    </clipPath>
+    <clipPath id="cub-clip-arm-rest">
+      <path d="M 270 524 C 256 566, 258 616, 280 644 C 296 664, 328 664, 342 644 C 354 626, 342 596, 326 582 C 316 572, 318 544, 324 518 Z"/>
+    </clipPath>
+    <clipPath id="cub-clip-head">
+      <path d="M 418 106 C 538 106, 620 184, 620 290 C 620 396, 536 470, 418 470 C 300 470, 216 396, 216 290 C 216 184, 298 106, 418 106 Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse class="shadow" fill="#10261c" opacity="0.22" cx="408" cy="747" rx="164" ry="8.5"/>
+
+  <g class="body">
+    <g class="tail">
+      <path d="M 326 704 C 254 742, 162 746, 130 698 C 104 658, 118 594, 164 580 C 198 568, 224 596, 206 626 C 194 646, 174 642, 178 666 C 182 698, 244 700, 316 660 L 346 660 L 346 704 Z" fill="#F77F30"/>
+      <g clip-path="url(#cub-clip-tail)">
+        <path d="M 150 564 C 182 566, 210 586, 224 622 L 194 642 C 176 628, 152 616, 134 616 L 138 568 Z" fill="#9A3E12"/>
+        <path d="M 102 666 C 134 658, 162 662, 188 676 L 174 712 C 148 698, 124 696, 98 702 Z" fill="#9A3E12"/>
+        <path d="M 226 682 C 238 706, 238 730, 230 750 L 262 746 C 270 722, 270 698, 258 676 Z" fill="#9A3E12"/>
+      </g>
+      <path d="M 326 704 C 254 742, 162 746, 130 698 C 104 658, 118 594, 164 580 C 198 568, 224 596, 206 626 C 194 646, 174 642, 178 666 C 182 698, 244 700, 316 660 L 346 660 L 346 704 Z" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g class="seat">
+      <path d="M 304 584 L 540 584 L 544 614 C 546 636, 546 658, 546 658 C 544 712, 516 742, 466 746 C 410 752, 348 750, 326 732 C 300 704, 296 650, 304 602 Z" fill="var(--jeans, #4B82C9)"/>
+      <path d="M 306 608 L 304 624 C 298 666, 302 712, 330 734" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 543 612 L 543 644" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g class="far-leg">
+      <path d="M 578 718 C 610 718, 646 734, 646 762 C 646 786, 616 798, 582 790 C 558 784, 550 760, 558 734 Z" fill="#F77F30" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 476 630 L 542 626 L 544 642 C 554 660, 580 670, 598 692 C 612 706, 618 722, 612 738 L 554 760 C 534 746, 510 742, 468 738 C 454 724, 456 678, 476 660 Z" fill="var(--jeans, #4B82C9)"/>
+      <path d="M 543 637 C 554 660, 580 670, 598 692 C 612 706, 618 722, 612 738 L 554 758 C 540 751, 524 747, 500 746" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 596 702 C 610 710, 618 724, 614 738 C 598 754, 574 764, 552 762 C 544 752, 546 734, 558 722 C 574 716, 586 710, 596 702 Z" fill="var(--cuff, #A6C5EB)" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g class="near-leg">
+      <path d="M 464 740 C 504 740, 544 758, 544 788 C 544 814, 508 826, 466 816 C 438 810, 428 784, 442 756 Z" fill="#F77F30" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 346 670 C 388 664, 458 672, 494 706 C 510 722, 516 740, 510 756 L 442 780 C 406 766, 372 758, 346 743 C 336 726, 334 694, 346 670 Z" fill="var(--jeans, #4B82C9)"/>
+      <path d="M 404 674 C 440 676, 472 686, 494 706 C 510 722, 516 740, 510 756 L 442 780 C 406 766, 358 756, 330 734" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 494 716 C 510 726, 518 742, 512 756 C 494 774, 464 784, 438 782 C 430 770, 432 752, 446 738 C 466 732, 482 724, 494 716 Z" fill="var(--cuff, #A6C5EB)" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g class="spine">
+      <g class="torso">
+        <path d="M 372 422 L 492 422 L 492 514 L 372 514 Z" fill="#F77F30"/>
+        <path d="M 336 436 C 298 486, 286 570, 298 636 C 346 658, 466 660, 544 634 C 554 576, 540 496, 492 436 L 486 456 C 464 506, 408 506, 384 456 Z" fill="var(--shirt, #254078)"/>
+        <path d="M 336 444 C 298 490, 286 570, 298 636 C 346 658, 466 660, 544 634 C 554 576, 540 500, 494 444" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 384 456 C 408 506, 464 506, 486 456" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <g class="reach-arm">
+        <g class="reach-paw">
+          <path d="M 548 524 C 578 538, 602 554, 628 557 C 658 560, 694 548, 710 574 C 722 594, 704 624, 666 624 C 626 624, 592 610, 558 586 C 538 576, 522 554, 532 526 Z" fill="#F77F30"/>
+          <g clip-path="url(#cub-clip-arm-reach)">
+            <path d="M 596 540 C 604 560, 600 584, 592 606 C 606 610, 618 604, 626 586 C 630 568, 626 548, 616 540 Z" fill="#9A3E12"/>
+            <path d="M 642 548 C 648 568, 644 594, 636 614 C 650 616, 662 610, 668 592 C 672 574, 668 554, 660 546 Z" fill="#9A3E12"/>
+          </g>
+          <path d="M 548 524 L 568 534 C 590 548, 608 555, 628 557 C 658 560, 694 548, 710 574 C 722 594, 704 624, 666 624 C 626 624, 594 610, 562 588 L 542 574" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <path d="M 488 450 L 490 452 C 524 460, 566 490, 590 520 C 590 546, 576 572, 548 588 C 530 588, 512 576, 504 552 C 494 522, 488 486, 488 450 Z" fill="var(--shirt, #254078)"/>
+        <path d="M 482 451 L 492 454 C 526 462, 566 492, 590 520 C 590 546, 576 572, 546 590" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <g class="rest-arm">
+        <g class="rest-paw">
+          <path d="M 270 524 C 256 566, 258 616, 280 644 C 296 664, 328 664, 342 644 C 354 626, 342 596, 326 582 C 316 572, 318 544, 324 518 Z" fill="#F77F30"/>
+          <g clip-path="url(#cub-clip-arm-rest)">
+            <path d="M 252 574 C 276 574, 298 580, 306 590 C 296 600, 274 602, 252 598 Z" fill="#9A3E12"/>
+          </g>
+          <path d="M 272 524 L 266 544 C 256 580, 260 620, 280 644 C 296 664, 328 664, 342 644 C 354 626, 342 596, 326 582 C 318 574, 316 560, 318 546 L 322 524" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <path d="M 346 432 L 332 436 C 288 462, 258 506, 250 546 C 276 564, 312 566, 336 550 C 348 532, 358 500, 360 456 Z" fill="var(--shirt, #254078)"/>
+        <path d="M 346 432 L 326 444 C 286 468, 258 506, 250 546 C 276 564, 312 566, 336 550 C 336 542, 335 534, 333 528" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <g class="emblem">
+        <g class="emblem-tag" fill="none" stroke="#FFF3D9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 402 538 L 364 573 L 402 608"/>
+          <path d="M 452 526 L 424 620"/>
+          <path d="M 476 536 L 506 570 L 476 604"/>
+        </g>
+        <g class="emblem-braces" opacity="0" fill="none" stroke="#241914" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 416 530 C 398 530, 395 540, 395 553 C 395 566, 386 573, 374 576 C 386 579, 395 586, 395 599 C 395 612, 398 622, 416 622"/>
+          <path d="M 458 528 C 474 528, 478 538, 478 551 C 478 564, 486 571, 498 574 C 486 577, 478 584, 478 597 C 478 610, 474 620, 458 620"/>
+        </g>
+      </g>
+
+      <g class="head">
+        <g class="near-ear">
+          <path d="M 238 210 C 216 146, 230 84, 276 78 C 316 72, 354 108, 360 148 L 314 198 Z" fill="#F77F30" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 258 180 C 246 142, 254 108, 282 106 C 304 104, 326 124, 328 146 Z" fill="#FFC28E"/>
+        </g>
+        <g class="far-ear">
+          <path d="M 482 142 C 490 100, 522 74, 560 80 C 600 88, 612 144, 588 206 L 522 194 Z" fill="#F77F30" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 510 142 C 516 118, 534 106, 552 110 C 572 114, 580 144, 568 176 Z" fill="#FFC28E"/>
+        </g>
+
+        <g class="skull">
+          <path d="M 418 106 C 538 106, 620 184, 620 290 C 620 396, 536 470, 418 470 C 300 470, 216 396, 216 290 C 216 184, 298 106, 418 106 Z" fill="#F77F30"/>
+          <g clip-path="url(#cub-clip-head)">
+            <path d="M 420 96 C 420 136, 424 168, 438 174 C 452 168, 456 136, 456 96 Z" fill="#9A3E12"/>
+            <path d="M 364 100 C 370 130, 378 152, 392 158 C 402 150, 402 126, 398 98 Z" fill="#9A3E12"/>
+            <path d="M 478 98 C 476 126, 476 150, 486 158 C 500 152, 508 130, 514 102 Z" fill="#9A3E12"/>
+            <path d="M 206 280 C 242 278, 272 284, 282 296 C 272 308, 240 312, 206 310 Z" fill="#9A3E12"/>
+            <path d="M 212 338 C 244 336, 270 342, 278 352 C 268 364, 240 366, 212 364 Z" fill="#9A3E12"/>
+            <path d="M 630 282 C 604 282, 582 288, 572 298 C 582 308, 604 312, 630 310 Z" fill="#9A3E12"/>
+            <path d="M 624 338 C 600 338, 582 344, 572 354 C 582 364, 602 366, 624 364 Z" fill="#9A3E12"/>
+            <ellipse cx="326" cy="368" rx="28" ry="15" fill="#FF987E"/>
+            <ellipse cx="550" cy="366" rx="24" ry="14" fill="#FF987E"/>
+            <g class="blush" opacity="0">
+              <ellipse cx="326" cy="368" rx="31" ry="17" fill="#FF6B5B"/>
+              <ellipse cx="550" cy="366" rx="27" ry="16" fill="#FF6B5B"/>
+            </g>
+          </g>
+          <path d="M 418 106 C 538 106, 620 184, 620 290 C 620 396, 536 470, 418 470 C 300 470, 216 396, 216 290 C 216 184, 298 106, 418 106 Z" fill="none" stroke="#241914" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <g class="eyes">
+            <g class="eye-open">
+              <circle cx="368" cy="322" r="35.5" fill="#241914"/>
+              <circle cx="514" cy="320" r="34" fill="#241914"/>
+              <g class="eye-shine">
+                <circle cx="356" cy="309" r="12" fill="#FFFFFF"/>
+                <circle cx="382" cy="336" r="5.5" fill="#FFFFFF"/>
+                <circle cx="502" cy="308" r="11.5" fill="#FFFFFF"/>
+                <circle cx="527" cy="333" r="5.2" fill="#FFFFFF"/>
+              </g>
+            </g>
+            <path class="eye-blink" opacity="0" d="M 338 323 Q 368 342 398 323 M 486 321 Q 514 340 542 321" fill="none" stroke="#241914" stroke-width="11" stroke-linecap="round"/>
+            <path class="eye-squint" opacity="0" d="M 346 306 Q 370 315 388 322 Q 370 329 346 338 M 534 304 Q 512 313 494 320 Q 512 327 534 336" fill="none" stroke="#241914" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="eye-happy" opacity="0" d="M 338 332 Q 368 294 398 332 M 486 330 Q 514 294 542 330" fill="none" stroke="#241914" stroke-width="11.5" stroke-linecap="round"/>
+          </g>
+
+          <g class="mouth">
+            <path d="M 428 339 C 428 333, 454 333, 454 339 C 454 347, 446 355, 441 355 C 436 355, 428 347, 428 339 Z" fill="#241914"/>
+            <path class="mouth-rest" d="M 414 370 Q 441 395 468 370" fill="none" stroke="#241914" stroke-width="10" stroke-linecap="round"/>
+            <path class="mouth-press" opacity="0" d="M 416 376 Q 428 386 441 374 Q 454 386 466 376" fill="none" stroke="#241914" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="mouth-happy" opacity="0">
+              <path d="M 410 368 Q 441 374 472 368 C 470 408, 412 408, 410 368 Z" fill="#5C1D1B" stroke="#241914" stroke-width="9" stroke-linejoin="round"/>
+              <path d="M 422 391 Q 441 379 460 391 C 452 402, 430 402, 422 391 Z" fill="#FF8C7A"/>
+            </g>
+            <ellipse class="mouth-o" opacity="0" cx="441" cy="382" rx="13" ry="15" fill="#5C1D1B" stroke="#241914" stroke-width="9"/>
+          </g>
+        </g>
+
+        <g class="sparkle" opacity="0">
+          <path d="M 184 96 L 193 121 L 218 130 L 193 139 L 184 164 L 175 139 L 150 130 L 175 121 Z" fill="#FFF8EB" stroke="#241914" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M 156 188 L 161 203 L 176 208 L 161 213 L 156 228 L 151 213 L 136 208 L 151 203 Z" fill="#FFD86B" stroke="#241914" stroke-width="7" stroke-linejoin="round"/>
+          <circle cx="212" cy="70" r="10" fill="#FFF8EB" stroke="#241914" stroke-width="7"/>
+        </g>
+
+        <g class="surprise" opacity="0">
+          <path d="M 186 156 L 174 96" fill="none" stroke="#241914" stroke-width="24" stroke-linecap="round"/>
+          <path d="M 186 156 L 174 96" fill="none" stroke="#FFF8EB" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="192" cy="186" r="11.5" fill="#FFF8EB" stroke="#241914" stroke-width="8"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g class="tap" opacity="0">
+    <path d="M 678 552 L 664 534 M 706 544 L 716 522 M 694 646 L 704 668" fill="none" stroke="#241914" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 678 552 L 664 534 M 706 544 L 716 522 M 694 646 L 704 668" fill="none" stroke="#FFF8EB" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="pat" opacity="0">
+    <path d="M 678 696 L 664 714 M 722 686 L 740 696 M 714 654 L 736 644" fill="none" stroke="#241914" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 678 696 L 664 714 M 722 686 L 740 696 M 714 654 L 736 644" fill="none" stroke="#FFF8EB" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

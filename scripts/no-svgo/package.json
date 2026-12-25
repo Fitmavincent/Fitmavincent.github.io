@@ -1,0 +1,8 @@
+{
+  "name": "svgo",
+  "version": "4.1.0",
+  "private": true,
+  "description": "An empty stand-in for SVGO, which this site doesn’t use",
+  "type": "module",
+  "exports": "./index.js"
+}

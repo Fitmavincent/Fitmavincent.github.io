@@ -27,6 +27,13 @@ npm run test:browser  # the built site in Chromium, WebKit and Firefox
 
 Before the first `test:browser`, run `npx playwright install`.
 
+## The package left out
+
+Astro installs SVGO, which shrinks SVG files, but only runs it when it is turned
+on in `astro.config.ts`. It isn’t here, so `package.json` puts the empty package
+in `scripts/no-svgo/` in its place. To use SVGO, remove both `svgo` lines from
+`package.json`, delete that folder and run `npm install`.
+
 ## Where things are
 
 | Path                          | What it holds                                |

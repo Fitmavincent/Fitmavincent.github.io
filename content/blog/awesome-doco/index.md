@@ -3,6 +3,7 @@ title: AWESOME Doco
 date: "2021-07-28 18:00:00"
 description: "Awesome documentation from an IPN service"
 cover: "./cao-ni-ma.jpg"
+coverAlt: "A shaggy white alpaca tilting its head and showing its bottom teeth."
 ---
 
 # An very awesome experience of integrating a IPN service
@@ -18,11 +19,11 @@ To be more specific..., you know what, just give a glimpse.
 
 Enjoy:
 
-![Not Version](./notversion.PNG)
+![The documentation says notify_version is a Double, such as 3.8. The logged request sends notify_version:UNVERSIONED.](./notversion.PNG)
 
-![Doulbe Custom](./double-custom.PNG)
+![The documentation says custom is an Integer. The logged request sends custom:94MRPFYC7RDC.](./double-custom.PNG)
 
-![Good Date](./good-date.PNG)
+![The documentation shows payment_date as a URL-encoded date ending in PST. The logged request sends payment_date:2021-07-28T08:47:01Z.](./good-date.PNG)
 
 
 > I have to say, never seen a documents are beautifully composed, accurate and consistent. 
@@ -36,7 +37,7 @@ Lately, I've been tasked to work on an Instant Payment Notification with a servi
 
 I thought the implementation should be smooth and nice given that I got 99% of the information from the doco. However, the nightmare only begins from me uploading the endpoint to their IPN listener entry. 
 
-At first, it starts giving me an Invalid error of my URL, which I tested it is healthy. ![Invalid url](./invalid.PNG)
+At first, it starts giving me an Invalid error of my URL, which I tested it is healthy. ![Instant Payment Notifications settings, with the listener URL blacked out and marked “Invalid Url”.](./invalid.PNG)
 
 I scratched my head of not knowing what goes wrong. Therefore I contacted their support. Funny thing is, even the support guy doesn't know what goes wrong and I kept giving him a hint whether their ```Upload``` method has some sort of check. After pulling another colleague of his to confirm there's a dummy test to my endpoint. 
 

@@ -1,0 +1,61 @@
+---
+// Script: src/scripts/knotty-map-themes.ts
+// The same map in four of the app's own themes. The picture and the colour of
+// the band around it switch in CSS alone; see .art-themes in home.css.
+import dark from "../../content/apps/km-map-dark.jpg"
+import deepNet from "../../content/apps/km-map-deep-net.jpg"
+import light from "../../content/apps/km-map-light.jpg"
+import nightCity from "../../content/apps/km-map-night-city.jpg"
+import Pic from "./Pic.astro"
+
+const themes = [
+  {
+    id: "light",
+    name: "Studio Light",
+    src: light,
+    alt: "Knotty Map showing Excalidraw in the Studio Light theme. A change that starts in the math folder reaches nine other folders over three steps.",
+  },
+  {
+    id: "dark",
+    name: "Studio Dark",
+    src: dark,
+    alt: "The same Knotty Map view of Excalidraw in the Studio Dark theme.",
+  },
+  {
+    id: "night",
+    name: "Night city",
+    src: nightCity,
+    alt: "The same map in the Night city theme, with folders as pixel-art tiles sized by function count.",
+  },
+  {
+    id: "net",
+    name: "Deep net",
+    src: deepNet,
+    alt: "The same map in the Deep net theme, with folders as glowing rings.",
+  },
+]
+---
+
+<fieldset class="shots">
+  <legend class="sr">Knotty Map theme</legend>
+  <div class="shot">
+    {themes.map(({ id, src, alt }) => (
+      <Pic
+        class={`k-${id}`}
+        src={src}
+        alt={alt}
+        widths={[960, 1440, 1920]}
+        sizes="(max-width: 599px) 236vw, (max-width: 899px) 92vw, 64vw"
+      />
+    ))}
+  </div>
+  <div class="themes">
+    <span aria-hidden="true">Change the theme</span>
+    {themes.map(({ id, name }) => (
+      <label>
+        <input type="radio" name="theme" id={`t-${id}`} />
+        {name}
+      </label>
+    ))}
+  </div>
+</fieldset>

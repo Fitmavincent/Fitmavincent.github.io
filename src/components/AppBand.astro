@@ -1,0 +1,85 @@
+---
+// The full-width colour band for one app.
+import type { CollectionEntry } from "astro:content"
+import KnottyMapThemes from "./KnottyMapThemes.astro"
+import Pic from "./Pic.astro"
+
+type App = CollectionEntry<"apps">["data"]
+interface Props {
+  app: App
+  band: NonNullable<App["band"]>
+}
+
+const { app, band } = Astro.props
+const { art, colours, steps } = band
+const picture = typeof art === "object" ? art : undefined
+const pictures = {
+  widths: [480, 730, 900],
+  sizes: "(min-width: 900px) 50vw, 100vw",
+}
+
+const night = colours?.dark ?? colours?.light
+const style = {
+  "--l-ground": colours?.light.ground,
+  "--l-ink": colours?.light.ink,
+  "--l-accent": colours?.light.accent,
+  "--d-ground": night?.ground,
+  "--d-ink": night?.ink,
+  "--d-accent": night?.accent,
+}
+---
+
+<section
+  class:list={["band", picture ? `art-${picture.side}` : "art-themes"]}
+  style={style}
+  aria-labelledby={`${app.id}-band`}
+>
+  <div class="copy">
+    <h2 id={`${app.id}-band`}>{band.heading}</h2>
+    <p class="lead">{band.lead}</p>
+    {band.text && <p>{band.text}</p>}
+    {band.figure && (
+      <p class="fig">
+        <b>{band.figure.value}</b>
+        <span>{band.figure.text}</span>
+      </p>
+    )}
+    {steps?.look === "columns" && (
+      <ol class="columns">
+        {steps.items.map(([name, text]) => (
+          <li>
+            <b>{name}</b> {text}
+          </li>
+        ))}
+      </ol>
+    )}
+    {steps?.look === "rows" && (
+      <dl class="rows">
+        {steps.items.map(([name, text]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {band.after && <p>{band.after}</p>}
+    <a class="more-link" href={app.url}>
+      {band.link}
+    </a>
+  </div>
+  {!picture && <KnottyMapThemes />}
+  {picture && (
+    <div class:list={["art", { "has-night": picture.dark }]}>
+      <Pic
+        class="day-art"
+        src={picture.light}
+        alt={picture.alt}
+        {...pictures}
+      />
+      {picture.dark && (
+        <Pic class="night" src={picture.dark} alt={picture.alt} {...pictures} />
+      )}
+    </div>
+  )}
+</section>

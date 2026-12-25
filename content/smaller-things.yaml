@@ -1,0 +1,52 @@
+# The packets hanging on pegs, in order. The name links to `url`.
+# `bits` are the small labels; `bitsLabel` says what they are to a screen reader.
+
+- id: receiptgenie
+  name: ReceiptGenie
+  url: https://receipt-genie.com/
+  text: >-
+    An iOS receipt scanner that reads every line item, in many languages and
+    currencies, then exports the lot.
+  bitsLabel: Exports to
+  bits: [PDF, CSV, XLSX]
+  link:
+    text: ReceiptGenie on the App Store
+    url: https://apps.apple.com/app/id6740299816
+  colour: "#0f4a34"
+  nightColour: "#f8b830"
+  inFooter: true
+
+- id: jsonata-validator
+  name: JSONata Validator
+  url: https://marketplace.visualstudio.com/items?itemName=Fitmavincent.jsonata-validator
+  text: >-
+    Checks JSONata expressions as you type them, and gives you a playground to
+    try them in.
+  bitsLabel: Made for
+  bits: [VS Code, JSONata]
+  link:
+    text: JSONata Validator source on GitHub
+    url: https://github.com/Fitmavincent/jsonata-validator
+  colour: "#1c4fb4"
+
+- id: vince-home-channel
+  name: Vince Home Channel
+  url: https://home.fitmavincent.dev/
+  text: Gathers Australian deals and prices in one place. A personal project.
+  bitsLabel: Reads from
+  bits: [OzBargain, Coles, Woolworths]
+  link:
+    text: Open Vince Home Channel
+    url: https://home.fitmavincent.dev/
+  colour: "#b3261e"
+
+- id: self-hosted-lobe-chat
+  name: Self-hosted Lobe Chat
+  url: https://chat.fitmavincent.dev/chat
+  text: Lobe Chat, customised and running on my own hosting. A personal project.
+  bitsLabel: About it
+  bits: [Many models, One chat]
+  link:
+    text: Open my Lobe Chat
+    url: https://chat.fitmavincent.dev/chat
+  colour: "#f1ece0"

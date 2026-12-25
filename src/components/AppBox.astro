@@ -1,0 +1,101 @@
+---
+// One boxed app on the shelf, with its ticket on the shelf edge.
+import type { CollectionEntry } from "astro:content"
+import { inkOn, shade } from "../lib/colour"
+import { isoDate, shortDate } from "../lib/dates"
+import { latestRelease } from "../lib/releases"
+import KnottyMap from "./demos/KnottyMap.astro"
+import MoveMyApp from "./demos/MoveMyApp.astro"
+import WorklogSolo from "./demos/WorklogSolo.astro"
+import Pic from "./Pic.astro"
+import Tiger from "./Tiger.astro"
+
+interface Props {
+  app: CollectionEntry<"apps">["data"]
+}
+
+const { app } = Astro.props
+const { box, window } = app
+const demos = {
+  "knotty-map": KnottyMap,
+  "move-my-app": MoveMyApp,
+  "worklog-solo": WorklogSolo,
+}
+const Demo = "demo" in window ? demos[window.demo] : undefined
+// The tiger only knows how to work one button.
+const withTiger = "demo" in window && window.demo === "worklog-solo"
+const tall = box.shape === "tall"
+
+const release = await latestRelease(app.releases)
+const released = release && new Date(release.date)
+
+const colours = {
+  "--c": box.colour,
+  "--c2": box.side,
+  "--t": box.text ?? inkOn(box.colour),
+  "--b": box.button,
+  "--b2": box.buttonSide ?? shade(box.button),
+  "--bt": box.buttonText ?? inkOn(box.button),
+}
+---
+
+<article
+  class:list={["item", box.shape, { "with-tiger": withTiger }]}
+  id={app.id}
+  aria-labelledby={`${app.id}-name`}
+>
+  <div class="box boxed" style={colours}>
+    {tall && <span class="tab" aria-hidden="true" />}
+    {withTiger && <Tiger />}
+    <div class="face">
+      <Pic src={app.icon} alt="" widths={[64, 128, 192]} sizes="56px" eager />
+      <h2 class="name" id={`${app.id}-name`}>
+        <a href={app.url}>{app.name}</a>
+      </h2>
+      {!tall && <p class="slogan">{app.slogan}</p>}
+    </div>
+    {tall && <p class="slogan">{app.slogan}</p>}
+    {Demo && <Demo />}
+    {"screenshot" in window && (
+      <div class="win screenshot">
+        <Pic
+          src={window.screenshot}
+          alt={window.alt}
+          widths={[480, 960, 1440]}
+          sizes="(min-width: 1240px) 36vw, 92vw"
+        />
+      </div>
+    )}
+  </div>
+  <div class="edge">
+    <div class="ticket">
+      <p class="price">
+        <strong>{app.price[0]}</strong> {app.price[1]}
+      </p>
+      <p class="spec">
+        {release && released && (
+          <>
+            Version <span data-version={app.id}>{release.version}</span>,{" "}
+            <time datetime={isoDate(released)}>{shortDate(released)}</time>
+            <br />
+          </>
+        )}
+        {app.runsOn.map((system, i) => (
+          <>
+            {i > 0 && <br />}
+            {system}
+          </>
+        ))}
+      </p>
+      <p class="go">
+        <a
+          class="dl"
+          href={`https://github.com/${app.releases}/releases/latest`}
+        >
+          Download {app.name}
+        </a>
+        <a href={app.url}>{app.name} website</a>
+      </p>
+    </div>
+  </div>
+</article>

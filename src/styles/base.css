@@ -1,0 +1,256 @@
+/* Shared by every page: the shop's colours, type, header, shelf edge and footer. */
+:root {
+  color-scheme: light dark;
+  /* colours taken from the tiger */
+  --ground: #f8b830;
+  --ink: #10261c;
+  --quiet: #3a3a17;
+  --rail: #0f4a34;
+  --rail-top: #1b6348;
+  --rail-ink: #fff;
+  --paper: #fff;
+  --paper-ink: #10261c;
+  --line: #10261c;
+  --foot: #0f4a34;
+  --foot-ink: #fff;
+  --display: var(--font-gabarito);
+  --body: var(--font-atkinson);
+  --gut: max(1rem, calc((100vw - 82rem) / 2), 4vw);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0c3a29;
+    --ink: #fdf1d3;
+    --quiet: #cfdccb;
+    --rail: #f8b830;
+    --rail-top: #c98d14;
+    --rail-ink: #10261c;
+    --paper: #0a2a1e;
+    --paper-ink: #fdf1d3;
+    --line: #5f8a74;
+    --foot: #072317;
+    --foot-ink: #fdf1d3;
+  }
+}
+@media (min-width: 1760px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--body);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre,
+blockquote {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+/* a <picture> lays out as if it were only its <img> */
+picture {
+  display: contents;
+}
+source {
+  display: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.09em;
+}
+a:hover {
+  text-decoration-thickness: 0.18em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 9;
+  background: #fff;
+  color: #10261c;
+  padding: 0.7rem 1rem;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem var(--gut);
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 800 1.35rem/1 var(--display);
+  text-decoration: none;
+  min-height: 44px;
+}
+.mark img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.top nav {
+  display: flex;
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+}
+.top nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.top nav a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 719px) {
+  .top {
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+  .top nav {
+    gap: clamp(0.55rem, 3.2vw, 2rem);
+  }
+  .top a {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* A box on the shelf: its side, and the shadow it throws */
+.boxed::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: 0.95rem;
+  background: var(--c2);
+  clip-path: polygon(0 0, 100% 0.7rem, 100% calc(100% - 0.5rem), 0 100%);
+}
+.boxed::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 1rem;
+  right: -2.6rem;
+  bottom: 0;
+  height: 1.1rem;
+  background: rgb(0 0 0 / 0.32);
+  clip-path: polygon(0 100%, calc(100% - 1.7rem) 100%, 100% 0, 1.7rem 0);
+}
+
+.foot {
+  background: var(--foot);
+  color: var(--foot-ink);
+  padding: 1.6rem var(--gut);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.foot p {
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

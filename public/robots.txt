@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://fitmavincent.dev/sitemap.xml

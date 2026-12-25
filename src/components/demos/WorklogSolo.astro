@@ -1,0 +1,51 @@
+---
+// Script: src/scripts/demos/worklog-solo.ts
+// Dashed events count nothing until they are confirmed, so 5 h becomes 8 h.
+// The day is made up.
+const hours = [9, 11, 1, 3, 5]
+/** `row` and `span` are half hours, counted from 9 o'clock. */
+const day = [
+  { name: "Fix the login bug", row: 1, span: 3, hours: "1.5 h" },
+  { name: "Sprint planning", row: 4, span: 2 },
+  { name: "Write the migration", row: 6, span: 3, hours: "1.5 h" },
+  { name: "Customer call", row: 10, span: 2 },
+  { name: "Build the export screen", row: 12, span: 4, hours: "2 h" },
+  { name: "Design review", row: 16, span: 2 },
+]
+---
+
+<div class="press">
+  <button class="try" id="log-try" type="button">
+    Try me<span class="sr">: confirm the next suggestion</span>
+  </button>
+  <p>Confirm what really happened.</p>
+</div>
+<div class="win day-win">
+  <p class="sum" role="status">
+    <b id="log-sum">5 h</b> <span>of 8 h written down</span>
+  </p>
+  <div class="hours">
+    {hours.map((hour, i) => (
+      <i style={`--s:${i * 4 + 1}`} aria-hidden="true">
+        {hour}
+      </i>
+    ))}
+    <ol class="day" id="day" aria-label="A sample work day">
+      {day.map(({ name, row, span, hours }) => (
+        <li style={`--s:${row};--d:${span}`}>
+          {hours ? (
+            <span class="ev">
+              {name}
+              <small>{hours}</small>
+            </span>
+          ) : (
+            <button class="ev" type="button" aria-pressed="false" disabled>
+              {name}
+              <small>0 min until confirmed</small>
+            </button>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>

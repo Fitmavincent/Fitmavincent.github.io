@@ -1,0 +1,127 @@
+# The boxed apps on the shelf, in shelf order. Three to a shelf.
+# src/content.config.ts checks this file; README.md explains each field.
+
+- id: knotty-map
+  name: Knotty Map
+  url: https://knottymap.netlify.app/
+  slogan: Your code is a knot. Here’s the map.
+  summary: Turns a code project into a map you can open.
+  icon: ./apps/knotty-map-icon.png
+  category: DeveloperApplication
+  releases: Fitmavincent/knotty-map-releases
+  price: [Free, to download]
+  runsOn:
+    - macOS 13.3+, Apple silicon and Intel
+    - Windows x64 preview
+  box:
+    shape: wide
+    colour: "#d3d6d5"
+    side: "#a6abaa"
+    text: "#151618"
+    button: "#f26b1d"
+    buttonSide: "#a84104"
+    buttonText: "#1a0b02"
+  window:
+    demo: knotty-map
+  band:
+    heading: Open a project, see its shape
+    lead: >-
+      Knotty Map draws a code project as folders, then files, then functions.
+      The lines show what relies on what.
+    text: >-
+      Pick something you’re about to change and “Play the change” walks through
+      what it could reach, one step at a time. It works offline, and it never
+      runs or changes your code.
+    figure:
+      value: 0.28 seconds
+      text: "to map Excalidraw on an Apple M4: 746 files and 4,678 functions."
+    link: See how Knotty Map works
+    # The theme picker brings its own pictures and colours.
+    art: knotty-map-themes
+
+- id: move-my-app
+  name: Move My App
+  url: https://getmovemy.app/
+  slogan: Your Mac is full. Your drive isn’t.
+  summary: Moves caches and models off a full Mac.
+  icon: ./apps/move-my-app-icon.png
+  category: UtilitiesApplication
+  releases: Fitmavincent/move-my-app-releases
+  price: [Free, during the beta]
+  runsOn:
+    - macOS 14 Sonoma+, Apple silicon and Intel
+  box:
+    shape: square
+    colour: "#661702"
+    side: "#3d0b00"
+    text: "#fff3e2"
+    button: "#ff7a0a"
+    buttonSide: "#a94800"
+    buttonText: "#2a0900"
+  window:
+    demo: move-my-app
+  band:
+    heading: Free up the Mac, keep every path
+    lead: >-
+      Move My App shifts developer caches, AI models, simulators and app data to
+      an external drive. It leaves a link behind, so everything opens from the
+      path it always used.
+    steps:
+      look: columns
+      items:
+        - [Copied, onto your external drive.]
+        - [Verified, before anything else changes.]
+        - [Linked, from the old path to the new spot.]
+        - [Reversible, whenever you want it back.]
+    after: Nothing is deleted until the link works. Signed and notarised by Apple.
+    link: See what Move My App can move
+    art:
+      light: ./apps/move-my-app-art.jpg
+      alt: An orange hand truck carrying one large cream block.
+      side: left
+    # Each ground is the exact colour at the edge of its picture.
+    colours:
+      light: { ground: "#661702", ink: "#fff3e2", accent: "#ff9a3d" }
+
+- id: worklog-solo
+  name: Worklog Solo
+  url: https://getworklog.app/
+  slogan: Eight hours went somewhere. Only five got written down.
+  summary: A work journal that starts from your calendar.
+  icon: ./apps/worklog-icon.png
+  category: BusinessApplication
+  releases: Fitmavincent/work-tracker-app-releases
+  price: [Free, in public preview]
+  runsOn:
+    - macOS 11+, Windows 10 and 11
+  box:
+    shape: tall
+    colour: "#2463d6"
+    side: "#173f8d"
+    text: "#ffffff"
+    button: "#a9dcff"
+    buttonSide: "#5b9dd0"
+    buttonText: "#0f2b49"
+  window:
+    demo: worklog-solo
+  band:
+    heading: Rebuild the day while you remember it
+    lead: >-
+      Worklog Solo is a work journal that starts from your calendar. Every
+      record stays on your own machine.
+    steps:
+      look: rows
+      items:
+        - [Capture, Calendar events arrive as dashed suggestions.]
+        - [Confirm, They count zero minutes until you say they happened.]
+        - [Review, Look back over the day you confirmed.]
+    after: No account, no cloud, no sync.
+    link: See a day in Worklog Solo
+    art:
+      light: ./apps/worklog-day-light.jpg
+      dark: ./apps/worklog-day-dark.jpg
+      alt: Illustration of a day drawn as coloured blocks along a blue timeline.
+      side: right
+    colours:
+      light: { ground: "#fdfaf4", ink: "#173a5e", accent: "#2463d6" }
+      dark: { ground: "#102a46", ink: "#f4f8ff", accent: "#2a69dd" }

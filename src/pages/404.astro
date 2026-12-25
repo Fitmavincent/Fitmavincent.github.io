@@ -1,0 +1,76 @@
+---
+import Page from "../layouts/Page.astro"
+// After the layout, so these rules follow base.css.
+import "../styles/post.css"
+import { getApps } from "../lib/content"
+
+const apps = await getApps()
+---
+
+<Page
+  title="Not on the shelf, by Vince"
+  description="There is no page at this address. The apps, smaller things and old posts are on the home page."
+  path="/404.html"
+  skip={{ to: "#lost", text: "Skip to the links" }}
+  noindex
+>
+  <main id="lost">
+    <div class="shop">
+      <div class="head">
+        <div class="words">
+          <h1>Are you lost, my friend?</h1>
+          <p>There’s nothing on the shelf at this address.</p>
+        </div>
+        <div class="cover boxed gap" aria-hidden="true">
+          <span></span>
+        </div>
+      </div>
+      <div class="edge">
+        <p class="tag">Error 404</p>
+      </div>
+    </div>
+    <div class="post">
+      <p>
+        <a href="/">Turn around, mate</a>. The home page has everything:
+      </p>
+      <ul class="ways">
+        {apps.map(app => (
+          <li>
+            <a href={`/#${app.id}`}>Try {app.name}</a>
+          </li>
+        ))}
+        <li>
+          <a href="/#smaller">Smaller things</a>
+        </li>
+        <li>
+          <a href="/#posts">Old posts</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+</Page>
+
+<style>
+  /* an opened box with nothing in its window */
+  .gap {
+    --c2: #3d0b00;
+    height: 13rem;
+    padding: 1.2rem;
+    background: #661702;
+  }
+  .gap span {
+    display: block;
+    height: 100%;
+    border: 2px dashed #ffa35a;
+    border-radius: 0.75rem;
+    background: #3f0d00;
+  }
+  .ways li {
+    border-top: 2px solid var(--rule);
+  }
+  .ways a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

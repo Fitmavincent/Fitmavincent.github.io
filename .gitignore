@@ -54,9 +54,14 @@ typings/
 # dotenv environment variable files
 .env*
 
-# gatsby files
-.cache/
-public
+# Astro build output and generated types.
+# Don't ignore public/: Astro keeps its static files there.
+dist/
+.astro/
+
+# Playwright
+test-results/
+playwright-report/
 
 # Mac files
 .DS_Store

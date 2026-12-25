@@ -1,0 +1,357 @@
+/* The reading surface, on top of base.css */
+:root {
+  --page: #fff;
+  --text: #1b2b23;
+  --rule: #ccd5cd;
+  --link: #0b5c3e;
+  --tint: #fdebc0;
+  --code: #f0f2ee;
+  --key: #1c4fb4;
+  --str: #9b2c12;
+  --mono: var(--font-atkinson-mono);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a2419;
+    --text: #e9ede2;
+    --rule: #2c5741;
+    --link: #ffd06a;
+    --tint: #17402d;
+    --code: #143425;
+    --key: #a9dcff;
+    --str: #ffc08a;
+  }
+}
+/* names the "css-variables" syntax theme looks for */
+pre {
+  --astro-code-foreground: var(--text);
+  --astro-code-background: var(--code);
+  --astro-code-token-constant: var(--key);
+  --astro-code-token-string: var(--str);
+  --astro-code-token-comment: var(--text);
+  --astro-code-token-keyword: var(--key);
+  --astro-code-token-parameter: var(--text);
+  --astro-code-token-function: var(--key);
+  --astro-code-token-string-expression: var(--str);
+  --astro-code-token-punctuation: var(--text);
+  --astro-code-token-link: var(--link);
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.62;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  line-height: 1.05;
+}
+
+.shop {
+  position: relative;
+  isolation: isolate;
+  background: var(--ground);
+  color: var(--ink);
+  overflow-x: clip;
+}
+/* title on the wall, cover boxed up on the shelf */
+.head {
+  display: grid;
+  gap: 1.6rem 3rem;
+  padding: 1.6rem var(--gut) 0;
+}
+h1 {
+  font-size: clamp(2.55rem, 1.6rem + 3.6vw, 4.1rem);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+.head p {
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.head .words:last-child {
+  padding-bottom: 3rem;
+}
+.cover {
+  --c2: #c5cbc4;
+  position: relative;
+  align-self: end;
+  background: #fff;
+  padding: 1.4rem 1.6rem;
+  width: min(calc(100% - 1rem), 25rem);
+  border-radius: 5px 0 0 0;
+}
+.cover img {
+  width: 100%;
+  max-height: 15rem;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.edge {
+  position: relative;
+  padding: 0.8rem var(--gut);
+}
+.edge::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -1.1rem 0 0;
+  background: linear-gradient(var(--rail-top) 1.1rem, var(--rail) 0);
+}
+.tag {
+  display: inline-block;
+  background: #fff;
+  color: #10261c;
+  border-radius: 3px;
+  padding: 0.45rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+@media (min-width: 800px) {
+  .head {
+    grid-template-columns: 1fr auto;
+    padding-top: 2.4rem;
+  }
+  .head .words {
+    padding-bottom: 3rem;
+    align-self: end;
+  }
+  .cover {
+    width: 25rem;
+    margin-right: 1rem;
+  }
+}
+
+/* the article: one column, screenshots may run wider */
+.post {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--gut), 1fr) minmax(0, 7rem) minmax(0, 42rem)
+    minmax(0, 7rem) minmax(var(--gut), 1fr);
+  padding-block: clamp(2.2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+}
+.post > * {
+  grid-column: 3;
+  margin-bottom: 1.35rem;
+}
+.post h2 {
+  font-size: clamp(1.8rem, 1.5rem + 1.3vw, 2.45rem);
+  margin-bottom: 1.8rem;
+}
+.post h3 {
+  font-size: 1.6rem;
+  margin-top: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+.post h4 {
+  font-size: 1.35rem;
+  margin-top: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+.post a {
+  color: var(--link);
+  font-weight: 600;
+}
+.post hr {
+  width: 100%;
+  border: 0;
+  border-top: 2px solid var(--rule);
+  margin-block: 0.8rem 1.9rem;
+}
+.post code {
+  font: 400 0.92em/1.5 var(--mono);
+  background: var(--code);
+  border-radius: 4px;
+  padding: 0.1em 0.32em;
+  overflow-wrap: anywhere;
+}
+.post figure {
+  grid-column: 2/5;
+  margin-block: 0.6rem 2rem;
+}
+.post figure.small {
+  grid-column: 3;
+}
+.post figure img {
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.post blockquote {
+  background: var(--tint);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.35rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+/* The copy button gets its own column, so it never covers the end of a line. */
+.code {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--code);
+  border-radius: 0.75rem;
+}
+.code pre {
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.35rem;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.code pre code {
+  background: none;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+.copy {
+  align-self: start;
+  margin: 0.5rem;
+  min-height: 44px;
+  min-width: 5rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--page);
+  font: 600 0.95rem var(--body);
+}
+.copy:focus-visible {
+  outline-color: var(--text);
+  border-radius: 99px;
+}
+@media (max-width: 480px) {
+  .js .code pre {
+    padding-top: 3.6rem;
+  }
+  .copy {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+}
+@media (max-width: 899px) {
+  .post {
+    display: block;
+    padding-inline: var(--gut);
+    max-width: calc(42rem + 2 * var(--gut));
+    margin-inline: auto;
+  }
+}
+
+/* a long thin screenshot would shrink to nothing on a phone, so it scrolls */
+@media (max-width: 719px) {
+  .post .strip {
+    overflow-x: auto;
+  }
+  .post .strip img {
+    width: 44rem;
+    max-width: none;
+  }
+}
+
+/* previous and next are two tickets on the shelf edge */
+.near {
+  background: var(--rail);
+  border-top: 1.1rem solid var(--rail-top);
+  padding: 1.1rem var(--gut);
+}
+.near ul {
+  display: grid;
+  gap: 1rem;
+}
+.near a {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  background: #fff;
+  color: #10261c;
+  border-radius: 3px;
+  padding: 0.9rem 1.1rem;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.near a:focus-visible {
+  outline-color: var(--rail-ink);
+}
+.near b {
+  font: 800 1.5rem/1.15 var(--display);
+}
+.near a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.near span {
+  font-size: 1rem;
+  color: #3d4d44;
+}
+@media (min-width: 640px) {
+  .near ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .near .next {
+    grid-column: 2;
+  }
+  .near .next a {
+    text-align: right;
+  }
+}
+
+.now {
+  background: var(--ground);
+  color: var(--ink);
+  padding: clamp(2.4rem, 5vw, 3.6rem) var(--gut);
+}
+.now h2 {
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+}
+.now ul {
+  display: grid;
+  gap: 1.1rem 2rem;
+  margin-top: 1.3rem;
+}
+.now li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  column-gap: 0.9rem;
+  align-items: center;
+  line-height: 1.35;
+}
+.now li img {
+  width: 3.4rem;
+  border-radius: 0.75rem;
+  grid-row: 1/3;
+}
+.now li a {
+  font: 800 1.35rem/1.2 var(--display);
+  align-self: end;
+}
+.now li p {
+  font-size: 1.02rem;
+  align-self: start;
+}
+@media (min-width: 860px) {
+  .now ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.3rem;
+  font-weight: 700;
+}
+.foot {
+  padding-block: 1rem;
+  gap: 0 2rem;
+  line-height: 1.62;
+}
+
+/* a page shorter than the window ends in the footer's colour */
+.short {
+  background: var(--foot);
+}

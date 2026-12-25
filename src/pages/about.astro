@@ -1,0 +1,30 @@
+---
+// /about/ was a page on the old site. It is now a section of the home page,
+// and a static host can only send people there from the page itself.
+import Page from "../layouts/Page.astro"
+// After the layout, so these rules follow base.css.
+import "../styles/post.css"
+---
+
+<Page
+  title="About Vince"
+  description="About Vince, a product engineer in Brisbane. This page is now part of the home page."
+  path="/"
+  skip={{ to: "#moved", text: "Skip to the new address" }}
+  noindex
+>
+  <meta slot="head" http-equiv="refresh" content="0; url=/#about" />
+  <main id="moved">
+    <div class="shop">
+      <div class="head">
+        <div class="words">
+          <h1>About Vince</h1>
+          <p>
+            This moved to <a href="/#about">the home page</a>.
+          </p>
+        </div>
+      </div>
+      <div class="edge"></div>
+    </div>
+  </main>
+</Page>

@@ -24,7 +24,10 @@
     "typecheck": "astro check",
     "lint": "prettier --check .",
     "format": "prettier --write .",
-    "save-releases": "node scripts/save-releases.ts"
+    "save-releases": "node scripts/save-releases.ts",
+    "share-image": "node scripts/share-image/make.ts",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",

@@ -46,7 +46,17 @@ for (const colorScheme of ["light", "dark"] as const)
 
 test("the tiger’s paw meets the Worklog button", async ({ page }) => {
   await page.goto("/")
-  for (const width of [...widths, 720, 1200, 1239, 1240, 1400, 1760]) {
+  for (const width of [
+    ...widths,
+    720,
+    900,
+    1100,
+    1200,
+    1239,
+    1240,
+    1400,
+    1760,
+  ]) {
     await page.setViewportSize({ width, height: 900 })
     const at = await page.evaluate(() => {
       const box = (selector: string) =>
@@ -56,13 +66,17 @@ test("the tiger’s paw meets the Worklog button", async ({ page }) => {
         "#log-try",
         "#worklog-solo .box",
       ].map(box)
-      return { tiger: tiger!, button: button!, app: app! }
+      const seat = box("#move-my-app .box")
+      return { tiger: tiger!, button: button!, app: app!, seat }
     })
     if (width < 720) {
       // sitting on top of the box
       expect(at.tiger.bottom - at.app.top, `at ${width}`).toBeGreaterThan(0)
       expect(at.tiger.bottom - at.app.top, `at ${width}`).toBeLessThan(10)
     } else {
+      // sitting on the box beside it, not floating above
+      expect(at.tiger.bottom - at.seat.top, `at ${width}`).toBeGreaterThan(0)
+      expect(at.tiger.bottom - at.seat.top, `at ${width}`).toBeLessThan(10)
       const reach = at.tiger.right - at.button.left
       expect(reach, `at ${width}`).toBeGreaterThan(6)
       expect(reach, `at ${width}`).toBeLessThan(20)

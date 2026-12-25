@@ -705,6 +705,12 @@ button.ev[aria-pressed="false"]:not(:disabled):hover {
   .more .item {
     margin-top: 3rem;
   }
+  /* boxes in one row stand on the same line, however tall their tickets are */
+  .square,
+  .tall {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
   .square .box {
     height: var(--short);
   }

@@ -1,0 +1,1 @@
+function e(e,t=document){let n=t.querySelector(e);if(!n)throw Error(`Nothing on the page matches ${e}`);return n}var t=e=>[...document.querySelectorAll(e)],n=matchMedia(`(prefers-reduced-motion: reduce)`);export{n,e as r,t};

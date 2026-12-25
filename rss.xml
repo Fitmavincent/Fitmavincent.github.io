@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Posts by Vince</title>
+<link>https://fitmavincent.dev/</link>
+<atom:link href="https://fitmavincent.dev/rss.xml" rel="self" type="application/rss+xml"/>
+<description>Notes from 2020 to 2022, still at their original addresses.</description>
+<language>en-AU</language>
+<item>
+<title>Powershell Batch Rename</title>
+<link>https://fitmavincent.dev/powershell-batch-rename/</link>
+<guid>https://fitmavincent.dev/powershell-batch-rename/</guid>
+<pubDate>Mon, 24 Jan 2022 13:23:20 GMT</pubDate>
+<description>Powershell Batch Rename command.</description>
+</item>
+<item>
+<title>AWESOME Doco</title>
+<link>https://fitmavincent.dev/awesome-doco/</link>
+<guid>https://fitmavincent.dev/awesome-doco/</guid>
+<pubDate>Wed, 28 Jul 2021 08:00:00 GMT</pubDate>
+<description>Awesome documentation from an IPN service</description>
+</item>
+<item>
+<title>AWS CDK Azure Pipeline</title>
+<link>https://fitmavincent.dev/aws-cdk-azure-pipeline/</link>
+<guid>https://fitmavincent.dev/aws-cdk-azure-pipeline/</guid>
+<pubDate>Tue, 11 May 2021 08:00:00 GMT</pubDate>
+<description>AWS CDK deploy pipeline with Azure DevOps</description>
+</item>
+<item>
+<title>Hello World</title>
+<link>https://fitmavincent.dev/hello-world/</link>
+<guid>https://fitmavincent.dev/hello-world/</guid>
+<pubDate>Mon, 15 Jun 2020 08:00:00 GMT</pubDate>
+<description>龙，龍</description>
+</item>
+</channel>
+</rss>

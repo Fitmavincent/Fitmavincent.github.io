@@ -24,6 +24,8 @@ export default defineConfig({
   forbidOnly: Boolean(process.env["CI"]),
   retries: process.env["CI"] ? 1 : 0,
   reporter: process.env["CI"] ? "github" : "list",
+  // GitHub's machines can take seconds to draw the first frame in WebKit.
+  expect: { timeout: process.env["CI"] ? 15_000 : 5_000 },
   use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
   webServer: {
     command: `node tests/browser/serve.ts ${port}`,

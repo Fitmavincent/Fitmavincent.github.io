@@ -12,17 +12,34 @@ import Drawing from "../assets/tiger.svg"
 
 <div
   class="tiger"
+  data-shirt="tag"
   role="img"
-  aria-label="A drawing of a yellow toy tiger in blue overalls, sitting up and reaching out to press the button."
+  aria-label="A drawing of an orange tiger cub in a T-shirt and jeans, sitting and reaching out to press the button."
 >
   <Drawing aria-hidden="true" />
 </div>
+<script is:inline>
+  // Pick the other shirt from last visit before first paint.
+  try {
+    const tiger = document.currentScript?.previousElementSibling
+    if (tiger instanceof HTMLElement) {
+      const shirt =
+        localStorage.getItem("tiger-shirt") === "tag" ? "braces" : "tag"
+      tiger.dataset.shirt = shirt
+      localStorage.setItem("tiger-shirt", shirt)
+    }
+  } catch {}
+</script>
 
 <style is:global>
   .tiger {
     position: absolute;
-    width: 13.75rem;
+    width: 13.25rem;
     pointer-events: none;
+
+    --shirt: #254078;
+    --jeans: #4b82c9;
+    --cuff: #a6c5eb;
 
     /* The pose at rest. src/scripts/tiger/moves.ts starts from the same numbers. */
     --bodyX: 0px;
@@ -39,39 +56,50 @@ import Drawing from "../assets/tiger.svg"
     --head: 0deg;
     --nearEar: 0deg;
     --farEar: 0deg;
-    --farArm: 0deg;
-    --farArmX: 0px;
-    --farArmY: 0px;
-    --nearArm: 0deg;
-    --nearArmX: 0px;
-    --nearArmY: 0px;
-    --paw: 0deg;
-    --pawWide: 1;
-    --pawTall: 1;
+    --restArm: 0deg;
+    --restArmX: 0px;
+    --restArmY: 0px;
+    --restPaw: 0deg;
+    --reachArm: 0deg;
+    --reachArmX: 0px;
+    --reachArmY: 0px;
+    --reachPaw: 0deg;
+    --reachPawWide: 1;
+    --reachPawTall: 1;
     --pupilX: 0px;
     --pupilY: 0px;
-    --brow: 0deg;
-    --browY: 0px;
-    --blush: 0.16;
+    --blush: 0;
     --sparkle: 0;
     --sparkleSize: 0.5;
     --surprise: 0;
-    --surpriseY: 8px;
+    --surpriseY: 10px;
     --tap: 0;
     --pat: 0;
-    --shadow: 0.24;
+    --shadow: 0.22;
     --shadowSize: 1;
   }
+  .tiger[data-shirt="braces"] {
+    --shirt: #fff8eb;
+    --jeans: #3e72ba;
+    --cuff: #9ec2eb;
+  }
+  .tiger[data-shirt="braces"] .emblem-tag {
+    opacity: 0;
+  }
+  .tiger[data-shirt="braces"] .emblem-braces {
+    opacity: 1;
+  }
+
   @media (max-width: 719px) {
     .tiger {
-      bottom: calc(100% - 0.3rem);
+      bottom: calc(100% - 0.15rem);
       left: 0.2rem;
-      width: 8.3rem;
-      /* the paw rests on the lid, not in the air */
-      --nearArm: 24deg;
-      --nearArmX: -4px;
-      --nearArmY: 4px;
-      --paw: -16deg;
+      width: 8rem;
+      /* lower the paw toward the lid, clear of the far foot */
+      --reachArm: 10deg;
+      --reachArmX: 2px;
+      --reachArmY: 4px;
+      --reachPaw: 4deg;
     }
   }
   @media (min-width: 720px) {
@@ -95,68 +123,76 @@ import Drawing from "../assets/tiger.svg"
   }
   .tiger .shadow {
     opacity: var(--shadow);
-    transform-origin: 268px 566px;
+    transform-origin: 408px 747px;
     transform: scale(var(--shadowSize));
   }
   .tiger .body {
-    transform-origin: 272px 566px;
+    transform-origin: 420px 746px;
     transform: translate(var(--bodyX), var(--bodyY)) rotate(var(--body))
       scale(var(--bodyWide), var(--bodyTall));
   }
   .tiger .tail {
-    transform-origin: 204px 542px;
+    transform-origin: 312px 684px;
     transform: rotate(var(--tail));
   }
   .tiger .far-leg {
-    transform-origin: 298px 528px;
+    transform-origin: 530px 678px;
     transform: rotate(var(--farLeg));
   }
   .tiger .near-leg {
-    transform-origin: 276px 532px;
+    transform-origin: 358px 728px;
     transform: rotate(var(--nearLeg));
   }
   .tiger .spine {
-    transform-origin: 268px 504px;
+    transform-origin: 422px 646px;
     transform: rotate(var(--spine));
   }
-  .tiger .far-arm {
-    transform-origin: 320px 382px;
-    transform: translate(var(--farArmX), var(--farArmY)) rotate(var(--farArm));
+  .tiger .rest-arm {
+    transform-origin: 318px 496px;
+    transform: translate(var(--restArmX), var(--restArmY))
+      rotate(var(--restArm));
+  }
+  .tiger .rest-paw {
+    transform-origin: 294px 550px;
+    transform: rotate(var(--restPaw));
+  }
+  .tiger .reach-arm {
+    transform-origin: 516px 516px;
+    transform: translate(var(--reachArmX), var(--reachArmY))
+      rotate(var(--reachArm));
+  }
+  .tiger .reach-paw {
+    transform-origin: 564px 556px;
+    transform: rotate(var(--reachPaw))
+      scale(var(--reachPawWide), var(--reachPawTall));
   }
   .tiger .head {
-    transform-origin: 276px 336px;
+    transform-origin: 432px 464px;
     transform: translate(var(--headX), var(--headY)) rotate(var(--head));
   }
-  .tiger .far-ear {
-    transform-origin: 320px 82px;
-    transform: rotate(var(--farEar));
-  }
   .tiger .near-ear {
-    transform-origin: 224px 118px;
+    transform-origin: 298px 178px;
     transform: rotate(var(--nearEar));
   }
-  .tiger .near-arm {
-    transform-origin: 256px 396px;
-    transform: translate(var(--nearArmX), var(--nearArmY))
-      rotate(var(--nearArm));
+  .tiger .far-ear {
+    transform-origin: 536px 174px;
+    transform: rotate(var(--farEar));
   }
-  .tiger .paw {
-    transform-origin: 440px 434px;
-    transform: rotate(var(--paw)) scale(var(--pawWide), var(--pawTall));
-  }
-  .tiger .pupil {
+  .tiger .eye-open {
     transform: translate(var(--pupilX), var(--pupilY));
   }
-  .tiger .brow {
-    transform-origin: 350px 130px;
-    transform: translateY(var(--browY)) rotate(var(--brow));
+  .tiger .eye-shine {
+    transform: translate(
+      calc(var(--pupilX) * 0.35),
+      calc(var(--pupilY) * 0.35)
+    );
   }
   .tiger .blush {
     opacity: var(--blush);
   }
   .tiger .sparkle {
     opacity: var(--sparkle);
-    transform-origin: 418px 94px;
+    transform-origin: 180px 140px;
     transform: scale(var(--sparkleSize));
   }
   .tiger .surprise {
@@ -191,7 +227,7 @@ import Drawing from "../assets/tiger.svg"
   }
   @media (prefers-reduced-motion: reduce) {
     .tiger[data-eyes="happy"] {
-      --blush: 0.68;
+      --blush: 0.65;
       --sparkle: 1;
       --sparkleSize: 1;
     }

@@ -1,4 +1,13 @@
-.cache
-package.json
+.astro
+dist
+node_modules
 package-lock.json
-public
+playwright-report
+test-results
+
+# The old posts stay as they were written.
+content/blog
+
+# Not part of the site.
+Hidden
+.github

@@ -321,7 +321,7 @@ html:not(.js) .tall .press {
   transition: stroke 0.25s;
 }
 .map .dim {
-  opacity: 0.55;
+  opacity: 0.64;
 }
 .map .wires {
   fill: none;

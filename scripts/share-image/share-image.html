@@ -197,9 +197,14 @@
       .tiger {
         position: absolute;
         z-index: 1;
-        left: 588px;
-        top: 34px;
-        width: 278px;
+        left: 604px;
+        top: 40px;
+        width: 262px;
+      }
+      .tiger svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
       }
     </style>
   </head>
@@ -242,7 +247,8 @@
       <div class="try">Try me</div>
       <div class="days"><i></i><i></i><i></i></div>
     </div>
-    <img class="tiger" src="../../src/assets/tiger.svg" alt="" />
+    <!-- make.ts puts the drawing in here -->
+    <div class="tiger"></div>
     <p class="address">fitmavincent.dev</p>
   </body>
 </html>

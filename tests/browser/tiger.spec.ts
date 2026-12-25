@@ -67,6 +67,31 @@ test.describe("moves and shirts", () => {
     expect(await tiger(page)).toEqual(still)
   })
 
+  test("the paw lands on the button when it presses", async ({ page }) => {
+    await page.clock.runFor(5000)
+    await page.locator("#log-try").click()
+    await page.clock.runFor(200)
+    await expect(page.locator("#log-try")).toHaveClass(/down/)
+    // follow the paw's outline: the box around a turned shape is too big
+    const reach = await page.evaluate(() => {
+      const paw = document.querySelector<SVGPathElement>(
+        ".reach-paw > path:last-child",
+      )!
+      const length = paw.getTotalLength()
+      const across = Array.from(
+        { length: 101 },
+        (_, i) =>
+          paw
+            .getPointAtLength((length * i) / 100)
+            .matrixTransform(paw.getScreenCTM()!).x,
+      )
+      const button = document.querySelector("#log-try")!.getBoundingClientRect()
+      return Math.max(...across) - button.left
+    })
+    expect(reach).toBeGreaterThan(5)
+    expect(reach).toBeLessThan(20)
+  })
+
   test("it wears the other shirt after a reload", async ({ page }) => {
     expect(await shirt(page)).toBe("tag")
     await page.reload()

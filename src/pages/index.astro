@@ -8,13 +8,11 @@ import Page from "../layouts/Page.astro"
 // After the layout, so these rules follow base.css.
 import "../styles/home.css"
 import { inkOn } from "../lib/colour"
-import { getApps, getPosts, getSmallerThings, listNames } from "../lib/content"
-import { isoDate, shortDate } from "../lib/dates"
+import { getApps, getSmallerThings, listNames } from "../lib/content"
 import { software, vince, website } from "../lib/facts"
 
 const apps = await getApps()
 const things = await getSmallerThings()
-const posts = await getPosts()
 
 // Three boxes to a shelf. The first shelf also holds the page's heading.
 const [first = [], ...more] = Array.from(
@@ -106,7 +104,7 @@ const [first = [], ...more] = Array.from(
           src={tigerAtWork}
           alt="The plush tiger sitting at a desk with its paws on a red-lit mechanical keyboard."
           widths={[360, 540, 720]}
-          sizes="(min-width: 1060px) 24vw, (min-width: 720px) 42vw, 92vw"
+          sizes="(min-width: 1060px) 26vw, (min-width: 720px) 42vw, 92vw"
         />
       </figure>
       <div class="about">
@@ -127,22 +125,6 @@ const [first = [], ...more] = Array.from(
           </a>
         </p>
       </div>
-      <div class="posts" id="posts">
-        <h2>Old posts</h2>
-        <p>{site.oldPosts}</p>
-        <ul>
-          {posts.map(({ id, data }) => (
-            <li>
-              <a href={`/${id}/`}>
-                <span>{data.title}</span>
-                <time datetime={isoDate(data.date)}>
-                  {shortDate(data.date)}
-                </time>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   </main>
 
@@ -154,7 +136,7 @@ const [first = [], ...more] = Array.from(
         </li>
       ))}
     </ul>
-    <p>Made by Vince in Brisbane.</p>
+    <p>Made by Vince.</p>
   </Fragment>
 </Page>
 

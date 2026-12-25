@@ -34,7 +34,7 @@ Before the first `test:browser`, run `npx playwright install`.
 | `content/apps.yaml`           | the boxed apps, in shelf order               |
 | `content/smaller-things.yaml` | the packets on pegs                          |
 | `content/blog/`               | the posts, one folder each                   |
-| `src/data/site.ts`            | contact details and the two section intros   |
+| `src/data/site.ts`            | contact details and the smaller things intro |
 | `src/data/releases.json`      | the last known version of each app           |
 | `src/components/demos/`       | the three working demos                      |
 | `src/components/Tiger.astro`  | the tiger that presses Worklog Solo’s button |
@@ -100,7 +100,7 @@ Make a folder in `content/blog/`. Its name becomes the address, so
 ---
 title: My post
 date: "2027-01-31 18:00:00" # Brisbane time
-description: One sentence, for the list and for search engines.
+description: One sentence, shown under the title and in search results.
 cover: ./picture.jpg # optional
 coverAlt: What the cover shows. # needed with a cover
 draft: true # optional: leaves the post out of the site
@@ -110,7 +110,8 @@ draft: true # optional: leaves the post out of the site
 Start headings in the text at a single `#`. The page title is the main heading, so
 each one moves down a level.
 
-Then check the `oldPosts` line in `src/data/site.ts`: it names the years.
+The post joins the feed and the site map by itself. The home page doesn’t list
+posts, so link to it from wherever you want people to find it.
 
 ## Versions and dates
 

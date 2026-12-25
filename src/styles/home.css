@@ -1192,7 +1192,7 @@ button.ev[aria-pressed="false"]:not(:disabled):hover {
   margin-right: 1rem;
 }
 
-/* ---------- Vince, and the old posts ---------- */
+/* ---------- Vince ---------- */
 .end {
   display: grid;
   gap: 2.2rem clamp(2rem, 4vw, 4rem);
@@ -1215,46 +1215,14 @@ button.ev[aria-pressed="false"]:not(:disabled):hover {
   font: 800 clamp(1.25rem, 1rem + 1vw, 1.55rem)/1.2 var(--display);
   overflow-wrap: anywhere;
 }
-.posts li {
-  border-top: 2px solid var(--ink);
-}
-.posts li:last-child {
-  border-bottom: 2px solid var(--ink);
-}
-.posts a {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0 1rem;
-  padding: 0.72rem 0;
-  font-weight: 700;
-  text-decoration: none;
-}
-.posts a:hover span {
-  text-decoration: underline;
-}
-.posts time {
-  font-weight: 400;
-  font-size: 0.95rem;
-  color: var(--quiet);
-}
-.posts p {
-  margin: 0.6rem 0 1rem;
-}
 @media (min-width: 720px) {
   .end {
     grid-template-columns: 1fr 1.25fr;
   }
-  .end .posts {
-    grid-column: 1/-1;
-  }
 }
 @media (min-width: 1060px) {
   .end {
-    grid-template-columns: 3fr 4.4fr 4.6fr;
-  }
-  .end .posts {
-    grid-column: auto;
+    grid-template-columns: 1fr 2.6fr;
+    align-items: center;
   }
 }

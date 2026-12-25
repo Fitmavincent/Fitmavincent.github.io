@@ -1,7 +1,8 @@
 ---
-import tigerAtWork from "../assets/tiger-at-work.svg"
+import tigerAtWork from "../assets/tiger-at-work.jpg"
 import AppBand from "../components/AppBand.astro"
 import AppBox from "../components/AppBox.astro"
+import Pic from "../components/Pic.astro"
 import { site } from "../data/site"
 import Page from "../layouts/Page.astro"
 // After the layout, so these rules follow base.css.
@@ -99,19 +100,18 @@ const [first = [], ...more] = Array.from(
 
     <section class="end" id="about" aria-labelledby="about-title">
       <figure>
-        <img
-          src={tigerAtWork.src}
-          alt="The tiger cub at a desk with a laptop, one paw on a red-lit keyboard."
-          width="780"
-          height="780"
-          loading="lazy"
+        <Pic
+          src={tigerAtWork}
+          alt="The plush tiger sitting at a desk with its paws on a red-lit mechanical keyboard."
+          widths={[360, 540, 720]}
+          sizes="(min-width: 1060px) 26vw, (min-width: 720px) 42vw, 92vw"
         />
       </figure>
       <div class="about">
         <h2 id="about-title">I’m Vince. That’s the tiger.</h2>
         <p>
-          I work across product, front end, back end, automation and AI. A tiger
-          has always been my avatar, so it gets the desk.
+          I work across product, front end, back end, automation and AI. The
+          tiger has always been my avatar, so it gets the desk photo.
         </p>
         <p>Found a bug, or want to talk about one of the apps? Write to me.</p>
         <p>

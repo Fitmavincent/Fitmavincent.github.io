@@ -1,0 +1,138 @@
+---
+import type { GetStaticPaths } from "astro"
+import { Font } from "astro:assets"
+import type { CollectionEntry } from "astro:content"
+import Pic from "../components/Pic.astro"
+import PostBody from "../components/PostBody.astro"
+import Page from "../layouts/Page.astro"
+// After the layout, so these rules follow base.css.
+import "../styles/post.css"
+import { getApps, getPosts } from "../lib/content"
+import { isoDate, shortDate } from "../lib/dates"
+import { blogPost, vince, website } from "../lib/facts"
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts()
+  return posts.map((post, i) => ({
+    params: { post: post.id },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }))
+}) satisfies GetStaticPaths
+
+interface Props {
+  post: CollectionEntry<"posts">
+  older: CollectionEntry<"posts"> | undefined
+  newer: CollectionEntry<"posts"> | undefined
+}
+
+const { post, older, newer } = Astro.props
+const { title, description, date, cover, coverAlt } = post.data
+const path = `/${post.id}/`
+const apps = await getApps()
+const nearby = [
+  { post: older, rel: "prev", label: "Previous post" },
+  { post: newer, rel: "next", label: "Next post" },
+]
+---
+
+<Page
+  title={`${title}, by Vince`}
+  description={description}
+  path={path}
+  skip={{ to: "#post", text: "Skip to the post" }}
+  type="article"
+  published={date}
+  facts={[blogPost(post, path), website, vince]}
+>
+  <Font slot="head" cssVariable="--font-atkinson-mono" />
+
+  <main id="post">
+    <article>
+      <div class="shop">
+        <div class="head">
+          <div class="words">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </div>
+          {cover && (
+            <div class="cover boxed">
+              <Pic
+                src={cover}
+                alt={coverAlt ?? ""}
+                widths={[400, 800]}
+                sizes="350px"
+                eager
+              />
+            </div>
+          )}
+        </div>
+        <div class="edge">
+          <p class="tag">
+            Posted <time datetime={isoDate(date)}>{shortDate(date)}</time>
+          </p>
+        </div>
+      </div>
+      <div class="post">
+        <PostBody post={post} />
+      </div>
+    </article>
+  </main>
+
+  <nav class="near" aria-label="More posts">
+    <ul>
+      {nearby.map(
+        ({ post, rel, label }) =>
+          post && (
+            <li class={rel}>
+              <a href={`/${post.id}/`} rel={rel}>
+                <span>
+                  {label},{" "}
+                  <time datetime={isoDate(post.data.date)}>
+                    {shortDate(post.data.date)}
+                  </time>
+                </span>
+                <b>{post.data.title}</b>
+              </a>
+            </li>
+          ),
+      )}
+    </ul>
+  </nav>
+
+  <aside class="now" aria-labelledby="now-title">
+    <h2 id="now-title">What I’m making these days</h2>
+    <ul>
+      {apps.map(app => (
+        <li>
+          <Pic src={app.icon} alt="" widths={[64, 128, 192]} sizes="62px" />
+          <a href={app.url}>{app.name}</a>
+          <p>{app.summary}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="back" href="/">
+      Try all of them on the home page
+    </a>
+  </aside>
+</Page>
+
+<script>
+  // Offer a copy button only where it can work.
+  if (navigator.clipboard)
+    for (const box of document.querySelectorAll(".code")) {
+      const button = document.createElement("button")
+      button.type = "button"
+      button.className = "copy"
+      button.textContent = "Copy"
+      button.setAttribute("aria-live", "polite")
+      button.addEventListener("click", async () => {
+        const code = box.querySelector("pre")?.textContent ?? ""
+        button.textContent = await navigator.clipboard.writeText(code).then(
+          () => "Copied",
+          () => "Couldn’t copy",
+        )
+        setTimeout(() => (button.textContent = "Copy"), 1600)
+      })
+      box.append(button)
+    }
+</script>

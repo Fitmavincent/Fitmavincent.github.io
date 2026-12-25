@@ -1,0 +1,67 @@
+---
+// The plush tiger that works Worklog's button: its picture, its styles, its
+// script. The rest of the page only knows the Tiger interface in src/env.d.ts,
+// so another tiger can replace everything here without touching the page.
+//
+// It lives inside the Worklog box. The paw has to meet the "Try me" button,
+// which depends on --short (the height of the box beside it) and on where the
+// button sits. Below 720px the tiger sits on top of the box instead, in the
+// room that .with-tiger leaves for it.
+import tiger from "../assets/tiger.avif"
+import Pic from "./Pic.astro"
+---
+
+<div class="tiger" id="tiger">
+  <Pic
+    src={tiger}
+    alt="A yellow plush tiger in blue overalls, leaning over to press the button."
+    widths={[232, 464, 600]}
+    sizes="(min-width: 1760px) 261px, (min-width: 720px) 232px, 168px"
+    quality={75}
+    eager
+  />
+</div>
+
+<style>
+  .tiger {
+    position: absolute;
+    width: 14.5rem;
+    pointer-events: none;
+    transition: transform 0.12s;
+  }
+  .tiger.push {
+    transform: translateX(0.35rem) rotate(1.5deg);
+  }
+  @media (max-width: 719px) {
+    .tiger {
+      bottom: calc(100% - 0.3rem);
+      left: 0.2rem;
+      width: 10.5rem;
+    }
+  }
+  @media (min-width: 720px) {
+    .tiger {
+      right: calc(100% - 2.2rem);
+      bottom: calc(var(--short) - 0.35rem);
+      z-index: 1;
+    }
+  }
+</style>
+
+<script>
+  const tiger = document.querySelector("#tiger")
+  let timer: ReturnType<typeof setTimeout> | undefined
+
+  // A still picture can only push the button. The other calls are for a tiger that moves.
+  window.tiger = {
+    press() {
+      tiger?.classList.add("push")
+      clearTimeout(timer)
+      timer = setTimeout(() => tiger?.classList.remove("push"), 160)
+    },
+    celebrate() {},
+    reset() {},
+    notice() {},
+    greet() {},
+  }
+</script>

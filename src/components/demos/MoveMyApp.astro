@@ -1,0 +1,50 @@
+---
+// Script: src/scripts/demos/move-my-app.ts
+// Move one across, or put it back.
+import truck from "../../assets/truck.avif"
+import Pic from "../Pic.astro"
+
+const items = ["Dev caches", "AI models", "Simulators", "App data"]
+---
+
+<div class="win disk-win">
+  <div class="disks" id="disks">
+    <p class="heads">
+      <span>Your Mac</span>
+      <span>Your drive</span>
+    </p>
+    <ul>
+      {items.map((item, i) => (
+        // The first is shown moved only when JavaScript is off.
+        <li class:list={{ moved: i === 0 }}>
+          <span class="home" aria-hidden="true">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M6.5 9.5 9.5 6.5M7 4.5 8.5 3a3.2 3.2 0 0 1 4.5 4.5L11.5 9M9 11.5 7.5 13A3.2 3.2 0 0 1 3 8.5L4.5 7" />
+            </svg>
+            link
+          </span>
+          <button class="load" type="button" disabled>
+            {item}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="say" id="move-say" role="status">
+    Each move leaves a link behind, so the old path still works.
+  </p>
+</div>
+<div class="press haul">
+  <button class="try" id="move-try" type="button">
+    Try me<span class="sr">: move the next item to the drive</span>
+  </button>
+  <div class="lane" id="lane">
+    <Pic src={truck} alt="" widths={[180, 360]} sizes="100px" eager />
+  </div>
+</div>
